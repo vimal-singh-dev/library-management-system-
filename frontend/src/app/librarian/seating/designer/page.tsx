@@ -53,7 +53,7 @@ export default function FloorPlanDesignerPage() {
 
   const { data: branches = [] } = useQuery<{ id: string; name: string }[]>({
     queryKey: ["public-branches"],
-    queryFn: () => apiFetch("/branches/public"),
+    queryFn: () => apiFetch("/api/v1/branches/public"),
   });
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export default function FloorPlanDesignerPage() {
   const { data: buildings = [] } = useQuery<Building[]>({
     queryKey: ["seating-buildings", branchId],
     enabled: Boolean(branchId),
-    queryFn: () => apiFetch(`/buildings?branchId=${branchId}`),
+    queryFn: () => apiFetch(`/api/v1/buildings?branchId=${branchId}`),
   });
 
   useEffect(() => {
@@ -75,7 +75,7 @@ export default function FloorPlanDesignerPage() {
   const { data: floors = [] } = useQuery<Floor[]>({
     queryKey: ["seating-floors", buildingId],
     enabled: Boolean(buildingId),
-    queryFn: () => apiFetch(`/floors?buildingId=${buildingId}`),
+    queryFn: () => apiFetch(`/api/v1/floors?buildingId=${buildingId}`),
   });
 
   useEffect(() => {
@@ -87,7 +87,7 @@ export default function FloorPlanDesignerPage() {
   const { data: rooms = [] } = useQuery<ReadingRoom[]>({
     queryKey: ["seating-rooms", floorId],
     enabled: Boolean(floorId),
-    queryFn: () => apiFetch(`/rooms?floorId=${floorId}`),
+    queryFn: () => apiFetch(`/api/v1/rooms?floorId=${floorId}`),
   });
 
   useEffect(() => {
@@ -102,7 +102,7 @@ export default function FloorPlanDesignerPage() {
   }>({
     queryKey: ["room-floor-plan", roomId],
     enabled: Boolean(roomId),
-    queryFn: () => apiFetch(`/floor-plans/room/${roomId}`),
+    queryFn: () => apiFetch(`/api/v1/floor-plans/room/${roomId}`),
   });
 
   useEffect(() => {
@@ -125,7 +125,7 @@ export default function FloorPlanDesignerPage() {
   const saveDraftMut = useMutation({
     mutationFn: async () => {
       if (!roomPlan?.floorPlan?.id) throw new Error("Select a room first");
-      return apiFetch<FloorPlanVersion>(`/floor-plans/${roomPlan.floorPlan.id}/draft`, {
+      return apiFetch<FloorPlanVersion>(`/api/v1/floor-plans/${roomPlan.floorPlan.id}/draft`, {
         method: "PUT",
         body: JSON.stringify({
           canvasWidth: store.canvasWidth,
@@ -148,7 +148,7 @@ export default function FloorPlanDesignerPage() {
     mutationFn: async () => {
       const draft = await saveDraftMut.mutateAsync();
       return apiFetch<FloorPlanVersion>(
-        `/floor-plans/${roomPlan!.floorPlan.id}/publish?versionId=${draft.id}`,
+        `/api/v1/floor-plans/${roomPlan!.floorPlan.id}/publish?versionId=${draft.id}`,
         { method: "POST" }
       );
     },
@@ -162,7 +162,7 @@ export default function FloorPlanDesignerPage() {
 
   const restoreMut = useMutation({
     mutationFn: (versionId: string) =>
-      apiFetch<FloorPlanVersion>(`/floor-plans/${roomPlan!.floorPlan.id}/restore/${versionId}`, {
+      apiFetch<FloorPlanVersion>(`/api/v1/floor-plans/${roomPlan!.floorPlan.id}/restore/${versionId}`, {
         method: "POST",
       }),
     onSuccess: (ver) => {

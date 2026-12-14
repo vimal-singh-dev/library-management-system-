@@ -43,6 +43,19 @@
   - `GET /api/v1/membership-cards/{id}/pdf` -> `200 OK` (`1,947` bytes CR80 PDF)
   - `GET /api/v1/seats/availability` (as student) -> Privacy verified (`C01.memberName == null`, `status=EXPIRING_SOON`)
   - `GET /librarian/seating` -> `200 OK`
+  - Prometheus `http://localhost:9090/api/v1/targets` -> `libraryos-backend` `"health": "up"`; Grafana `http://localhost:3001/api/health` -> `"database": "ok"`; Mailpit `http://localhost:8025/api/v1/info` -> `200 OK`; SeaweedFS S3 cluster `http://localhost:9333/cluster/status` -> `IsLeader: true`.
+  - Live PostgreSQL backup & restore drill (`pg_dump` -> restored to scratch `libraryos_restore_drill` -> verified `5` seeded `book_titles` -> dropped scratch DB).
+
+### 1.5 Playwright End-to-End & WCAG 2.2 AA Browser Audit
+- Command: `npx playwright test --project=chromium --workers=1` (`BASE_URL=http://localhost`, Nginx reverse proxy)
+- Result: **6 passed, 0 failed** (`23.7s`):
+  1. `library-workflows.spec.ts:5` — Public landing, `@axe-core/playwright` WCAG 2.2 AA scan (`0` critical/serious violations), catalog search, book copy availability (`5.3s`).
+  2. `library-workflows.spec.ts:21` — Student login, loans dashboard, sandbox fine payment (`Sandbox payment settled`), digital QR membership card (`2.5s`).
+  3. `library-workflows.spec.ts:42` — Admin login, analytics KPIs (`Catalog Titles / Copies`), Librarian circulation desk (`Issue Book`) (`1.9s`).
+  4. `seating-workflows.spec.ts:5` — Librarian live 2D floor plan, `Accessible Grid` keyboard-accessible toggle (`A01` visible), `@axe-core/playwright` scan (`0` critical/serious violations), QR reception attendance kiosk, Konva 2D floor plan designer (`6.3s`).
+  5. `seating-workflows.spec.ts:31` — Member study seat portal (`/member/seating`), assigned seat, Digital QR study pass (`Study membership QR code`), privacy-safe 2D floor map (`2.1s`).
+  6. `seating-workflows.spec.ts:43` — Admin configurable study shifts, membership plans & Seating Occupancy/Revenue BI (`2.1s`).
+- *Note*: Only `chromium` project executed locally (`firefox`, `webkit`, and `mobile-chrome` remain configured for CI).
 
 ---
 
@@ -50,6 +63,6 @@
 
 | Suite | File(s) | Execution Status | Blocker / Notes |
 | --- | --- | --- | --- |
-| Integration Tests (`*IT`) | `LibraryOsIntegrationIT.java`, `SeatingIntegrationIT.java` | Compiled; **Testcontainers blocked on Windows host** | Testcontainers `1.20.4` returned `400 BadRequest` on Windows Docker Desktop `29.10.1` named pipe; run in GitHub Actions Linux CI |
-| Playwright E2E + `@axe-core/playwright` | `tests/e2e/library-workflows.spec.ts`, `tests/e2e/seating-workflows.spec.ts` | Written & configured | Pending headless browser execution against staging / Linux CI |
+| Integration Tests (`*IT`) | `LibraryOsIntegrationIT.java`, `SeatingIntegrationIT.java` | Compiled; **Testcontainers blocked on Windows host** | Testcontainers `1.20.6` returned `BadRequestException (Status 400)` on Windows Docker Desktop `29.10.1` named pipe even with `DOCKER_HOST`/`DOCKER_API_VERSION=1.44`; run in GitHub Actions Linux CI |
+| Cross-Browser E2E (`firefox`, `webkit`, `mobile-chrome`) | `tests/e2e/library-workflows.spec.ts`, `tests/e2e/seating-workflows.spec.ts` | Written & configured (`chromium` `6/6` **PASSED** live) | Additional browser engines pending CI execution |
 | k6 Load & 10k-Seat Benchmark | `tests/performance/k6-workload.js`, `tests/performance/k6-seating-10k.js` | Written & configured | Pending staging environment with `k6` CLI |

@@ -31,7 +31,7 @@ export default function LibrarianAttendancePage() {
 
   const { data: branches = [] } = useQuery<{ id: string; name: string }[]>({
     queryKey: ["public-branches"],
-    queryFn: () => apiFetch("/branches/public"),
+    queryFn: () => apiFetch("/api/v1/branches/public"),
   });
   useEffect(() => {
     if (!branchId && branches.length > 0) setBranchId(branches[0].id);
@@ -40,11 +40,11 @@ export default function LibrarianAttendancePage() {
   const { data: history = [] } = useQuery<AttendanceItem[]>({
     queryKey: ["attendance-history", branchId],
     enabled: Boolean(branchId),
-    queryFn: () => apiFetch(`/attendance/history?branchId=${branchId}`),
+    queryFn: () => apiFetch(`/api/v1/attendance/history?branchId=${branchId}`),
   });
 
   const verifyMut = useMutation({
-    mutationFn: () => apiFetch<Record<string, unknown>>(`/membership-cards/verify?qrToken=${encodeURIComponent(qrInput.trim())}`, { method: "POST" }),
+    mutationFn: () => apiFetch<Record<string, unknown>>(`/api/v1/membership-cards/verify?qrToken=${encodeURIComponent(qrInput.trim())}`, { method: "POST" }),
     onSuccess: (res) => {
       setErrorMsg(null);
       setVerifiedInfo(res);
@@ -57,7 +57,7 @@ export default function LibrarianAttendancePage() {
 
   const checkInMut = useMutation({
     mutationFn: (visitor: boolean) =>
-      apiFetch("/attendance/check-in", {
+      apiFetch("/api/v1/attendance/check-in", {
         method: "POST",
         body: JSON.stringify(
           visitor
@@ -78,7 +78,7 @@ export default function LibrarianAttendancePage() {
 
   const checkOutMut = useMutation({
     mutationFn: (payload: { sessionId?: string; qrToken?: string }) =>
-      apiFetch("/attendance/check-out", {
+      apiFetch("/api/v1/attendance/check-out", {
         method: "POST",
         body: JSON.stringify(payload),
       }),

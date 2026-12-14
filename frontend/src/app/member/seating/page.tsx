@@ -25,24 +25,24 @@ export default function MemberSeatingPortalPage() {
     attendance: { id: string; checkInAt: string; checkOutAt?: string; durationMinutes?: number; status: string }[];
   }>({
     queryKey: ["my-study-portal"],
-    queryFn: () => apiFetch("/seat-memberships/my"),
+    queryFn: () => apiFetch("/api/v1/seat-memberships/my"),
   });
 
   const branchId = portal?.member?.branchId;
   const { data: buildings = [] } = useQuery<{ id: string }[]>({
     queryKey: ["my-buildings", branchId],
     enabled: Boolean(branchId),
-    queryFn: () => apiFetch(`/buildings?branchId=${branchId}`),
+    queryFn: () => apiFetch(`/api/v1/buildings?branchId=${branchId}`),
   });
   const { data: floors = [] } = useQuery<{ id: string }[]>({
     queryKey: ["my-floors", buildings[0]?.id],
     enabled: Boolean(buildings[0]?.id),
-    queryFn: () => apiFetch(`/floors?buildingId=${buildings[0].id}`),
+    queryFn: () => apiFetch(`/api/v1/floors?buildingId=${buildings[0].id}`),
   });
   const { data: rooms = [] } = useQuery<ReadingRoom[]>({
     queryKey: ["my-rooms", floors[0]?.id],
     enabled: Boolean(floors[0]?.id),
-    queryFn: () => apiFetch(`/rooms?floorId=${floors[0].id}`),
+    queryFn: () => apiFetch(`/api/v1/rooms?floorId=${floors[0].id}`),
   });
 
   useEffect(() => {
@@ -52,14 +52,14 @@ export default function MemberSeatingPortalPage() {
   const { data: availability } = useQuery<{ seats: LiveSeatView[]; publishedVersion?: FloorPlanVersion }>({
     queryKey: ["member-seat-map", selectedRoomId],
     enabled: Boolean(selectedRoomId),
-    queryFn: () => apiFetch(`/seats/availability?readingRoomId=${selectedRoomId}`),
+    queryFn: () => apiFetch(`/api/v1/seats/availability?readingRoomId=${selectedRoomId}`),
   });
 
   const reserveMut = useMutation({
     mutationFn: (seatId: string) => {
       const start = new Date(Date.now() + 3600_000).toISOString();
       const end = new Date(Date.now() + 4 * 3600_000).toISOString();
-      return apiFetch("/seat-reservations", {
+      return apiFetch("/api/v1/seat-reservations", {
         method: "POST",
         body: JSON.stringify({
           branchId,

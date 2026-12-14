@@ -24,20 +24,20 @@ export default function AdminSeatingPlansPage() {
 
   const { data: shifts = [] } = useQuery<ShiftDefinition[]>({
     queryKey: ["shifts"],
-    queryFn: () => apiFetch("/shifts"),
+    queryFn: () => apiFetch("/api/v1/shifts"),
   });
   const { data: plans = [] } = useQuery<MembershipPlan[]>({
     queryKey: ["membership-plans"],
-    queryFn: () => apiFetch("/membership-plans"),
+    queryFn: () => apiFetch("/api/v1/membership-plans"),
   });
   const { data: schedules = [] } = useQuery<{ id: string; offsetDays: number; channel: string; isActive: boolean }[]>({
     queryKey: ["reminder-schedules"],
-    queryFn: () => apiFetch("/fee-reminders/schedules"),
+    queryFn: () => apiFetch("/api/v1/fee-reminders/schedules"),
   });
 
   const createShiftMut = useMutation({
     mutationFn: () =>
-      apiFetch("/shifts", {
+      apiFetch("/api/v1/shifts", {
         method: "POST",
         body: JSON.stringify({
           code: shiftCode,
@@ -58,7 +58,7 @@ export default function AdminSeatingPlansPage() {
 
   const createPlanMut = useMutation({
     mutationFn: () =>
-      apiFetch("/membership-plans", {
+      apiFetch("/api/v1/membership-plans", {
         method: "POST",
         body: JSON.stringify({
           code: planCode,
@@ -85,7 +85,7 @@ export default function AdminSeatingPlansPage() {
 
   const triggerRemindersMut = useMutation({
     mutationFn: () =>
-      apiFetch<unknown[]>("/fee-reminders/send", {
+      apiFetch<unknown[]>("/api/v1/fee-reminders/send", {
         method: "POST",
         body: JSON.stringify({ channel: "EMAIL" }),
       }),

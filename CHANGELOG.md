@@ -2,6 +2,14 @@
 
 All notable changes to **LibraryOS** are documented in this file using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-14
+
+### Fixed & Verified Live
+- **Docker Compose Object Storage & Healthchecks**: Switched Compose S3 service to `chrislusf/seaweedfs:latest` (`server -s3 -s3.port=9000`) replacing unpullable MinIO tags, added `backend/.dockerignore` and `frontend/.dockerignore`, and pinned `127.0.0.1` in Alpine container healthchecks.
+- **Hibernate & JPA Runtime Fixes**: Fixed `BookEdition.marc21Raw`, `DigitalResource.checksumSha256`, and `FloorPlanObjectRepository.findByFloorPlanVersionIdOrderByZIndexAsc` JPQL mapping so Flyway `V1`–`V6` and Hibernate `ddl-auto: validate` boot cleanly.
+- **Frontend Runtime & E2E Fixes**: Pinned `react-konva@19.2.7` for Next.js 15's bundled React `19.2` runtime, fixed `/api/v1` API prefixes across all 6 Section 35 seating/attendance/analytics pages, fixed `PublicNavbar` nested link-button accessibility roles, and wired hero catalog search submission (`action="/catalog"`).
+- **Live End-to-End Verification**: Verified 9-container Compose stack up, Prometheus scraping, PostgreSQL backup/restore drill (`5` `book_titles`), `50/50` backend unit tests, `8/8` Vitest + `vitest-axe` tests, and `6/6` Playwright Chromium E2E + `@axe-core/playwright` workflows via Nginx (`http://localhost`).
+
 ## [1.0.0] - 2026-12-14
 
 ### Added

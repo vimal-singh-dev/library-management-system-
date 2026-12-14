@@ -23,7 +23,7 @@ Services started by `docker compose`:
 - **Swagger UI / OpenAPI**: `http://localhost:8080/swagger-ui.html`
 - **Nginx Reverse Proxy**: `http://localhost:80`
 - **Mailpit (Dev Email UI)**: `http://localhost:8025`
-- **MinIO Console**: `http://localhost:9001`
+- **SeaweedFS S3 Endpoint / Master Status**: `http://localhost:9000` / `http://localhost:9333/cluster/status` (S3-compatible object storage replacing deprecated `minio/minio` community tags)
 - **Prometheus**: `http://localhost:9090`
 - **Grafana**: `http://localhost:3001`
 

@@ -48,7 +48,7 @@ export default function LiveSeatingDashboardPage() {
 
   const { data: branches = [] } = useQuery<{ id: string; name: string }[]>({
     queryKey: ["public-branches"],
-    queryFn: () => apiFetch("/branches/public"),
+    queryFn: () => apiFetch("/api/v1/branches/public"),
   });
   useEffect(() => {
     if (!branchId && branches.length > 0) setBranchId(branches[0].id);
@@ -57,7 +57,7 @@ export default function LiveSeatingDashboardPage() {
   const { data: buildings = [] } = useQuery<Building[]>({
     queryKey: ["seating-buildings", branchId],
     enabled: Boolean(branchId),
-    queryFn: () => apiFetch(`/buildings?branchId=${branchId}`),
+    queryFn: () => apiFetch(`/api/v1/buildings?branchId=${branchId}`),
   });
   useEffect(() => {
     if (buildings.length > 0 && !buildings.some((b) => b.id === buildingId)) setBuildingId(buildings[0].id);
@@ -66,7 +66,7 @@ export default function LiveSeatingDashboardPage() {
   const { data: floors = [] } = useQuery<Floor[]>({
     queryKey: ["seating-floors", buildingId],
     enabled: Boolean(buildingId),
-    queryFn: () => apiFetch(`/floors?buildingId=${buildingId}`),
+    queryFn: () => apiFetch(`/api/v1/floors?buildingId=${buildingId}`),
   });
   useEffect(() => {
     if (floors.length > 0 && !floors.some((f) => f.id === floorId)) setFloorId(floors[0].id);
@@ -75,7 +75,7 @@ export default function LiveSeatingDashboardPage() {
   const { data: rooms = [] } = useQuery<ReadingRoom[]>({
     queryKey: ["seating-rooms", floorId],
     enabled: Boolean(floorId),
-    queryFn: () => apiFetch(`/rooms?floorId=${floorId}`),
+    queryFn: () => apiFetch(`/api/v1/rooms?floorId=${floorId}`),
   });
   useEffect(() => {
     if (rooms.length > 0 && !rooms.some((r) => r.id === roomId)) setRoomId(rooms[0].id);
@@ -83,11 +83,11 @@ export default function LiveSeatingDashboardPage() {
 
   const { data: shifts = [] } = useQuery<ShiftDefinition[]>({
     queryKey: ["shifts"],
-    queryFn: () => apiFetch("/shifts"),
+    queryFn: () => apiFetch("/api/v1/shifts"),
   });
   const { data: plans = [] } = useQuery<MembershipPlan[]>({
     queryKey: ["membership-plans"],
-    queryFn: () => apiFetch("/membership-plans"),
+    queryFn: () => apiFetch("/api/v1/membership-plans"),
   });
   useEffect(() => {
     if (!regPlanId && plans.length > 0) setRegPlanId(plans[0].id);
@@ -105,7 +105,7 @@ export default function LiveSeatingDashboardPage() {
   }>({
     queryKey: ["live-seating", branchId, roomId, shiftFilter, atTimeInput],
     enabled: Boolean(roomId),
-    queryFn: () => apiFetch(`/seats?${liveQueryParams.toString()}`),
+    queryFn: () => apiFetch(`/api/v1/seats?${liveQueryParams.toString()}`),
   });
 
   const { data: invoices = [] } = useQuery<
@@ -113,12 +113,12 @@ export default function LiveSeatingDashboardPage() {
   >({
     queryKey: ["membership-invoices", branchId],
     enabled: Boolean(branchId),
-    queryFn: () => apiFetch(`/membership-invoices?branchId=${branchId}`),
+    queryFn: () => apiFetch(`/api/v1/membership-invoices?branchId=${branchId}`),
   });
 
   const { data: cards = [] } = useQuery<{ id: string; seatMembershipId: string; cardNumber: string; qrToken: string; status: string }[]>({
     queryKey: ["membership-cards"],
-    queryFn: () => apiFetch("/membership-cards"),
+    queryFn: () => apiFetch("/api/v1/membership-cards"),
   });
 
   const refreshLive = useCallback(() => {
@@ -166,7 +166,7 @@ export default function LiveSeatingDashboardPage() {
 
   const registerMut = useMutation({
     mutationFn: () =>
-      apiFetch("/seat-memberships/register-and-assign", {
+      apiFetch("/api/v1/seat-memberships/register-and-assign", {
         method: "POST",
         body: JSON.stringify({
           branchId,
@@ -436,7 +436,7 @@ export default function LiveSeatingDashboardPage() {
                       onClick={() =>
                         runAction(
                           () =>
-                            apiFetch("/attendance/check-in", {
+                            apiFetch("/api/v1/attendance/check-in", {
                               method: "POST",
                               body: JSON.stringify({
                                 branchId,
@@ -460,7 +460,7 @@ export default function LiveSeatingDashboardPage() {
                       onClick={() =>
                         runAction(
                           () =>
-                            apiFetch("/attendance/check-out", {
+                            apiFetch("/api/v1/attendance/check-out", {
                               method: "POST",
                               body: JSON.stringify({ memberId: selectedSeat.assignedMemberId }),
                             }),
@@ -489,7 +489,7 @@ export default function LiveSeatingDashboardPage() {
                         onClick={() =>
                           runAction(
                             () =>
-                              apiFetch(`/seat-memberships/${selectedSeat.currentMembershipId}/renew`, {
+                              apiFetch(`/api/v1/seat-memberships/${selectedSeat.currentMembershipId}/renew`, {
                                 method: "POST",
                                 body: JSON.stringify({ cycles: 1 }),
                               }),
@@ -505,7 +505,7 @@ export default function LiveSeatingDashboardPage() {
                         onClick={() =>
                           runAction(
                             () =>
-                              apiFetch(`/seat-memberships/${selectedSeat.currentMembershipId}/lifecycle`, {
+                              apiFetch(`/api/v1/seat-memberships/${selectedSeat.currentMembershipId}/lifecycle`, {
                                 method: "POST",
                                 body: JSON.stringify({
                                   action: selectedSeat.membershipStatus === "FROZEN" ? "UNFREEZE" : "FREEZE",
@@ -526,7 +526,7 @@ export default function LiveSeatingDashboardPage() {
                         onClick={() =>
                           runAction(
                             () =>
-                              apiFetch(`/seats/${selectedSeat.seatId}/release?reason=Manager+release`, {
+                              apiFetch(`/api/v1/seats/${selectedSeat.seatId}/release?reason=Manager+release`, {
                                 method: "POST",
                               }),
                             `Released seat ${selectedSeat.seatNumber}`
@@ -556,7 +556,7 @@ export default function LiveSeatingDashboardPage() {
                       onClick={() =>
                         runAction(
                           () =>
-                            apiFetch("/fee-reminders/send", {
+                            apiFetch("/api/v1/fee-reminders/send", {
                               method: "POST",
                               body: JSON.stringify({ invoiceIds: [openInvoiceForSelected.id], channel: "EMAIL" }),
                             }),
@@ -574,7 +574,7 @@ export default function LiveSeatingDashboardPage() {
                     onClick={() =>
                       runAction(
                         () =>
-                          apiFetch(`/seat-maintenance/${selectedSeat.seatId}`, {
+                          apiFetch(`/api/v1/seat-maintenance/${selectedSeat.seatId}`, {
                             method: "POST",
                             body: JSON.stringify({
                               issueType: "INSPECTION",
@@ -636,7 +636,7 @@ export default function LiveSeatingDashboardPage() {
                       onClick={() =>
                         runAction(
                           () =>
-                            apiFetch("/membership-payments", {
+                            apiFetch("/api/v1/membership-payments", {
                               method: "POST",
                               body: JSON.stringify({
                                 invoiceId: openInvoiceForSelected.id,
@@ -671,7 +671,7 @@ export default function LiveSeatingDashboardPage() {
                         onClick={() =>
                           runAction(
                             () =>
-                              apiFetch("/seats/transfer", {
+                              apiFetch("/api/v1/seats/transfer", {
                                 method: "POST",
                                 body: JSON.stringify({
                                   seatMembershipId: selectedSeat.currentMembershipId,
@@ -708,7 +708,7 @@ export default function LiveSeatingDashboardPage() {
                         onClick={() =>
                           runAction(
                             () =>
-                              apiFetch("/seats/swap", {
+                              apiFetch("/api/v1/seats/swap", {
                                 method: "POST",
                                 body: JSON.stringify({
                                   firstMembershipId: selectedSeat.currentMembershipId,

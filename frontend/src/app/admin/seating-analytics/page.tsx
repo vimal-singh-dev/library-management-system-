@@ -22,7 +22,7 @@ export default function AdminSeatingAnalyticsPage() {
     hourlyCheckins: { hour: string; checkIns: number }[];
   }>({
     queryKey: ["analytics-occupancy"],
-    queryFn: () => apiFetch("/analytics/occupancy"),
+    queryFn: () => apiFetch("/api/v1/analytics/occupancy"),
   });
 
   const { data: rev } = useQuery<{
@@ -36,7 +36,7 @@ export default function AdminSeatingAnalyticsPage() {
     revenueByPlan: { plan: string; amount: number }[];
   }>({
     queryKey: ["analytics-membership-revenue"],
-    queryFn: () => apiFetch("/analytics/membership-revenue"),
+    queryFn: () => apiFetch("/api/v1/analytics/membership-revenue"),
   });
 
   const exportCsv = () => {
