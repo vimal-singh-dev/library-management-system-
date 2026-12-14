@@ -10,11 +10,11 @@
 - [x] Create root `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`
 
 ## Phase 2: Architecture, Database Design & UI Design System
-- [ ] Architecture Documentation & C4/Module Mermaid Diagrams (`docs/architecture/01-system-architecture.md`)
-- [ ] Architecture Decision Records (`docs/architecture/adr/`)
-- [ ] ER Diagram & Data Dictionary (`docs/architecture/02-database-er-diagram.md`, `03-data-dictionary.md`)
-- [ ] Sequence Diagrams (`docs/architecture/04-sequence-diagrams.md`)
-- [ ] UI/UX Design System, Tokens, Wireframes & Component Spec (`docs/design/01-ui-design-system.md`, `02-wireframes.md`)
+- [x] Architecture Documentation & C4/Module Mermaid Diagrams (`docs/architecture/01-system-architecture.md`)
+- [x] Architecture Decision Records (`docs/architecture/adr/`)
+- [x] ER Diagram & Data Dictionary (`docs/architecture/02-database-er-diagram.md`, `03-data-dictionary.md`)
+- [x] Sequence Diagrams (`docs/architecture/04-sequence-diagrams.md`)
+- [x] UI/UX Design System, Tokens, Wireframes & Component Spec (`docs/design/01-ui-design-system.md`, `02-wireframes.md`)
 
 ## Phase 3: Backend Core, Database Migrations, Auth & RBAC
 - [ ] Initialize Maven Spring Boot 3.4 (Java 21) modular monolith in `backend/`

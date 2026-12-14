@@ -1,17 +1,17 @@
 # LibraryOS — Project Status
 
 > Last Updated: 2026-12-14
-> Current Phase: Phase 2 — Architecture, Database Schema & UI Design System
+> Current Phase: Phase 3 — Backend Core, Auth & RBAC
 > Repository: https://github.com/vimal-singh-dev/library-management-system-.git
 
 ## Phase Progress Summary
 
 | Phase | Name | Status | Verification Notes |
 | --- | --- | --- | --- |
-| Phase 0 | Environment & Repository Setup | Completed | Git initialized (`main`), remote configured, JDK 27 & Node 24 verified |
+| Phase 0 | Environment & Repository Setup | Completed | Git initialized (`main`), remote configured, JDK & Node 24 verified |
 | Phase 1 | Requirement Analysis & Planning | Completed | PRD, SRS, Personas, Use Cases, MoSCoW, Risks, RTM, DoR/DoD, Retention Policy committed |
-| Phase 2 | Architecture, DB Schema & UI Design | In Progress | Clean architecture modular monolith, Flyway ERD, Design System & Wireframes |
-| Phase 3 | Backend Core, Auth & RBAC | Pending | Spring Boot 3.4 / Java 21, HttpOnly JWT + Refresh Rotation, CSRF, Argon2id/BCrypt, MFA |
+| Phase 2 | Architecture, DB Schema & UI Design | Completed | Clean architecture modular monolith, Flyway ERD, ADRs, Sequence Diagrams, UI System & Wireframes |
+| Phase 3 | Backend Core, Auth & RBAC | In Progress | Spring Boot 3.4 / Java 21, HttpOnly JWT + Refresh Rotation, CSRF, Argon2id, MFA |
 | Phase 4 | Catalog, Inventory & Digital Library | Pending | Titles/Editions/Copies, FTS, CSV/Excel/MARC21, MinIO signed URLs |
 | Phase 5 | Circulation, Reservations, Fines & Notifications | Pending | Pessimistic/Optimistic concurrency, Holiday-aware fines (INR), FIFO queue, Outbox |
 | Phase 6 | Analytics & AI-Flagged Features | Pending | Dashboards, CSV/PDF reports, Catalog-grounded AI assistant behind feature flags |
