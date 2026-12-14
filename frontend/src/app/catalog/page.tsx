@@ -197,8 +197,11 @@ function CatalogContent() {
                     <span className="text-xs font-medium">
                       {book.availableCopies} / {book.totalCopies} available
                     </span>
-                    <Link href={`/books/${book.id}`}>
-                      <Button size="sm" variant="outline">View Copies</Button>
+                    <Link
+                      href={`/books/${book.id}`}
+                      className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-surface px-3 text-xs font-medium text-foreground hover:bg-muted"
+                    >
+                      View Copies
                     </Link>
                   </div>
                 </Card>

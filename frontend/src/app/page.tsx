@@ -42,10 +42,11 @@ export default function LandingPage() {
               Real-time copy availability, instant waitlist reservations, digital institutional repositories, and QR-enabled circulation desks.
             </p>
 
-            <form onSubmit={handleSearch} className="mx-auto mt-8 flex max-w-2xl gap-2" role="search">
+            <form action="/catalog" method="GET" onSubmit={handleSearch} className="mx-auto mt-8 flex max-w-2xl gap-2" role="search">
               <label htmlFor="hero-search" className="sr-only">Search catalog by title, author, ISBN or subject</label>
               <Input
                 id="hero-search"
+                name="q"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by book title, author, ISBN-13, or subject..."

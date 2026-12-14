@@ -27,6 +27,7 @@ const MEMBER_NAV: NavItem[] = [
   { href: "/member/reservations", label: "Reservations", icon: Bookmark },
   { href: "/member/digital", label: "Digital Library", icon: FileText },
   { href: "/member/fines", label: "Fines & Payments", icon: CreditCard },
+  { href: "/member/seating", label: "Study Seat & Pass", icon: Building2 },
   { href: "/member/reading-lists", label: "Reading Lists", icon: ListChecks },
   { href: "/member/notifications", label: "Notifications", icon: Bell },
   { href: "/member/card", label: "Digital ID Card", icon: QrCode },
@@ -36,6 +37,9 @@ const MEMBER_NAV: NavItem[] = [
 
 const LIBRARIAN_NAV: NavItem[] = [
   { href: "/librarian", label: "Circulation Desk", icon: ScanBarcode },
+  { href: "/librarian/seating", label: "Live Floor Plan", icon: Building2 },
+  { href: "/librarian/seating/designer", label: "Floor Plan Designer", icon: Sliders },
+  { href: "/librarian/attendance", label: "Seat Attendance", icon: QrCode },
   { href: "/librarian/books", label: "Catalog & Books", icon: BookOpen },
   { href: "/librarian/inventory", label: "Inventory & Audits", icon: BookCopy },
   { href: "/librarian/members", label: "Members", icon: Users },
@@ -46,8 +50,10 @@ const LIBRARIAN_NAV: NavItem[] = [
 
 const ADMIN_NAV: NavItem[] = [
   { href: "/admin", label: "Analytics Dashboard", icon: BarChart3 },
+  { href: "/admin/seating-analytics", label: "Seating & Revenue BI", icon: Building2 },
+  { href: "/admin/seating-plans", label: "Shifts & Study Plans", icon: Clock },
   { href: "/admin/users", label: "Users & Roles", icon: Users },
-  { href: "/admin/branches", label: "Branches & Policies", icon: Building2 },
+  { href: "/admin/branches", label: "Branches & Policies", icon: Settings },
   { href: "/admin/acquisitions", label: "Acquisitions & POs", icon: ClipboardList },
   { href: "/admin/audit-logs", label: "Audit Logs", icon: ShieldCheck },
   { href: "/admin/settings", label: "System & Backups", icon: Sliders },
@@ -98,8 +104,11 @@ export function PublicNavbar() {
 
           {user ? (
             <>
-              <Link href={portalHref}>
-                <Button size="sm">Open Portal</Button>
+              <Link
+                href={portalHref}
+                className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-white shadow-sm hover:bg-primary-hover"
+              >
+                Open Portal
               </Link>
               <Button size="sm" variant="outline" onClick={logout} className="hidden sm:inline-flex">
                 Sign Out
@@ -107,11 +116,17 @@ export function PublicNavbar() {
             </>
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
-              <Link href="/login">
-                <Button variant="outline" size="sm">Sign In</Button>
+              <Link
+                href="/login"
+                className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-surface px-3 text-xs font-medium text-foreground hover:bg-muted"
+              >
+                Sign In
               </Link>
-              <Link href="/register">
-                <Button size="sm">Register</Button>
+              <Link
+                href="/register"
+                className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-white shadow-sm hover:bg-primary-hover"
+              >
+                Register
               </Link>
             </div>
           )}

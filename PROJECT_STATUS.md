@@ -2,16 +2,16 @@
 
 > Last Updated: 2026-12-14
 > Specification Baseline: **v1.0.0 Frozen** (Sections 1–36)
-> Current Phase: Implementing Section 35 (Visual Library Seating, Membership, Attendance & Fee Management)
+> Current Phase: Section 35 & 36 Implemented & Locally Verified in Docker
 > Repository: https://github.com/vimal-singh-dev/library-management-system-.git
 
 ## Phase Progress Summary
 
 | Area | Status | Verification Notes |
 | --- | --- | --- |
-| Core LibraryOS (Sections 1–34) | Implemented & Booting in Docker | Flyway `V1`–`V5` applied on PostgreSQL 16.6; `DemoDataSeeder` seeded; `/actuator/health` `UP`; `/api/v1/books` live; Frontend built (`34` routes) |
-| Section 36 Control Artifacts | Completed | `SPECIFICATION.md`, `REQUIREMENTS_TRACEABILITY.md`, `ARCHITECTURE_DECISIONS.md` created |
-| Section 35: DB Schema (`V6`) | In Progress | Designing Flyway `V6__init_seating_and_study_space.sql` with `btree_gist` exclusion constraints |
-| Section 35: Backend (`seating` + WebSocket) | Pending | Space/FloorPlan, Shifts, Plans, Allocation/Transfers/Swaps, Billing, Cards, Attendance, Reminders, WS |
-| Section 35: Frontend (Konva + Zustand + Live Portal) | Pending | Floor Plan Designer, Live Seating Dashboard, Attendance Kiosk, Member Seating Portal, Analytics |
-| Section 35: Testing, Security & Perf | Pending | Unit, IT, Playwright, k6, Security/Privacy checks |
+| Core LibraryOS (Sections 1–34) | Implemented & Verified Locally | `36` unit tests passing; Flyway `V1`–`V5` applied; live book/circulation/fine APIs + 34 routes verified |
+| Section 36 Control & Report Artifacts | Completed | `SPECIFICATION.md`, `REQUIREMENTS_TRACEABILITY.md`, `ARCHITECTURE_DECISIONS.md`, `TEST_REPORT.md`, `SECURITY_REPORT.md`, `PERFORMANCE_REPORT.md`, `DEPLOYMENT_GUIDE.md` |
+| Section 35: DB Schema (`V6`) | Completed & Migrated Live | Flyway `V6__init_seating_and_study_space.sql` applied on PostgreSQL 16.6 (`btree_gist` exclusion constraints validated by Hibernate) |
+| Section 35: Backend (`seating` + WebSocket) | Implemented & Verified Live | `14` unit tests passing (`50/50` total backend unit tests); `SeatingDemoSeeder` seeded `North Study Complex` + `24` seats + shifts/plans/invoices/QR card; Nginx live API checks passed (`200 OK`) |
+| Section 35: Frontend (Konva + Zustand + Live Portals) | Implemented & Built | `tsc`, `eslint` (`0` issues), `vitest` (`8/8`), `next build` (`40/40` routes including 6 seating routes); `/librarian/seating` HTTP `200` via Nginx |
+| Integration Tests (`*IT`), Playwright E2E, k6 & Staging/Prod | Deferred to Linux CI / Staging | `LibraryOsIntegrationIT`, `SeatingIntegrationIT`, `seating-workflows.spec.ts`, `k6-seating-10k.js` created; Testcontainers blocked on Windows Docker Desktop pipe; Staging/Prod pending credentials |

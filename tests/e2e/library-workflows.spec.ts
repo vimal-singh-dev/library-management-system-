@@ -14,7 +14,7 @@ test.describe("LibraryOS Critical Workflows & WCAG 2.2 AA Audit", () => {
     await expect(page).toHaveURL(/\/catalog/);
     await expect(page.getByText(/Designing Data-Intensive Applications/i)).toBeVisible();
 
-    await page.getByRole("button", { name: "View Copies" }).first().click();
+    await page.getByRole("link", { name: "View Copies" }).first().click();
     await expect(page.getByText(/Physical Copies & Branch Availability/i)).toBeVisible();
   });
 

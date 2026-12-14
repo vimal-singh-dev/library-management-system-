@@ -63,7 +63,9 @@ public class SecurityConfig {
                                 "/api/v1/auth/verify-email",
                                 "/api/v1/auth/forgot-password",
                                 "/api/v1/auth/reset-password",
-                                "/api/v1/payments/webhooks/**"
+                                "/api/v1/payments/webhooks/**",
+                                "/api/v1/membership-payments/webhooks/**",
+                                "/ws/**"
                         ))
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .headers(headers -> headers
@@ -80,7 +82,8 @@ public class SecurityConfig {
                                 "/api/v1/auth/csrf").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/books/**", "/api/v1/authors/**", "/api/v1/categories/**",
                                 "/api/v1/branches/public", "/api/v1/digital-resources/public/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/payments/webhooks/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/payments/webhooks/**", "/api/v1/membership-payments/webhooks/**").permitAll()
+                        .requestMatchers("/ws/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
