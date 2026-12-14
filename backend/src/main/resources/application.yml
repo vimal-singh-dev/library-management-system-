@@ -1,0 +1,107 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+  tomcat:
+    max-swallow-size: 30MB
+
+spring:
+  application:
+    name: libraryos-backend
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/libraryos}
+    username: ${SPRING_DATASOURCE_USERNAME:libraryos}
+    password: ${SPRING_DATASOURCE_PASSWORD:libraryos_dev_secret}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: 5
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:false}
+          starttls:
+            enable: ${SMTP_STARTTLS:false}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+  tracing:
+    sampling:
+      probability: ${OTEL_SAMPLING_PROBABILITY:0.1}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+libraryos:
+  security:
+    jwt-secret: ${LIBRARYOS_JWT_SECRET:change-me-in-production-at-least-64-bytes-long-random-secret-key-2026}
+    access-token-minutes: ${LIBRARYOS_ACCESS_TOKEN_MINUTES:15}
+    refresh-token-days: ${LIBRARYOS_REFRESH_TOKEN_DAYS:7}
+    cookie-secure: ${LIBRARYOS_COOKIE_SECURE:false}
+    cookie-same-site: ${LIBRARYOS_COOKIE_SAME_SITE:Lax}
+    max-failed-attempts: ${LIBRARYOS_MAX_FAILED_ATTEMPTS:5}
+    lockout-minutes: ${LIBRARYOS_LOCKOUT_MINUTES:15}
+    cors-allowed-origins: ${LIBRARYOS_CORS_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+    mfa-encryption-key: ${LIBRARYOS_MFA_KEY:libraryos-mfa-32byte-aes-key-2026!}
+    webhook-secret: ${LIBRARYOS_PAYMENT_WEBHOOK_SECRET:sandbox-webhook-secret-change-in-prod}
+  storage:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    public-endpoint: ${MINIO_PUBLIC_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${MINIO_SECRET_KEY:minioadmin123}
+    bucket: ${MINIO_BUCKET:libraryos-assets}
+    region: ${MINIO_REGION:ap-south-1}
+  mail:
+    from: ${LIBRARYOS_MAIL_FROM:noreply@libraryos.local}
+    frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:3000}
+  features:
+    ai-assistant-enabled: ${LIBRARYOS_AI_ENABLED:false}
+    payment-live-enabled: ${LIBRARYOS_PAYMENT_LIVE_ENABLED:false}
+    rfid-hal-enabled: ${LIBRARYOS_RFID_ENABLED:false}
+    seed-demo-data: ${LIBRARYOS_SEED_DEMO:false}
+  outbox:
+    poll-interval-ms: 5000
+    max-retries: 5

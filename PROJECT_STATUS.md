@@ -11,8 +11,8 @@
 | Phase 0 | Environment & Repository Setup | Completed | Git initialized (`main`), remote configured, JDK & Node 24 verified |
 | Phase 1 | Requirement Analysis & Planning | Completed | PRD, SRS, Personas, Use Cases, MoSCoW, Risks, RTM, DoR/DoD, Retention Policy committed |
 | Phase 2 | Architecture, DB Schema & UI Design | Completed | Clean architecture modular monolith, Flyway ERD, ADRs, Sequence Diagrams, UI System & Wireframes |
-| Phase 3 | Backend Core, Auth & RBAC | In Progress | Spring Boot 3.4 / Java 21, HttpOnly JWT + Refresh Rotation, CSRF, Argon2id, MFA |
-| Phase 4 | Catalog, Inventory & Digital Library | Pending | Titles/Editions/Copies, FTS, CSV/Excel/MARC21, MinIO signed URLs |
+| Phase 3 | Backend Core, Auth & RBAC | Completed | Spring Boot 3.4 / Java 21, Flyway V1-V5, Auth/MFA/RBAC, Notification Outbox & Membership compiled cleanly |
+| Phase 4 | Catalog, Inventory & Digital Library | In Progress | Titles/Editions/Copies, FTS, CSV/Excel/MARC21, MinIO signed URLs |
 | Phase 5 | Circulation, Reservations, Fines & Notifications | Pending | Pessimistic/Optimistic concurrency, Holiday-aware fines (INR), FIFO queue, Outbox |
 | Phase 6 | Analytics & AI-Flagged Features | Pending | Dashboards, CSV/PDF reports, Catalog-grounded AI assistant behind feature flags |
 | Phase 7 | Frontend (Next.js App Router + PWA) | Pending | Public, Member, Librarian, Admin portals, WCAG 2.2 AA, Dark/Light mode |
