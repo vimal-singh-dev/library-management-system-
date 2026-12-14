@@ -1,0 +1,35 @@
+{
+  "info": {
+    "name": "LibraryOS Enterprise API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Get CSRF Token",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/auth/csrf" }
+    },
+    {
+      "name": "Auth - Login (Dev Librarian)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"librarian@libraryos.local\",\"password\":\"LibraryOS@2026!\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/auth/login"
+      }
+    },
+    {
+      "name": "Catalog - Search Books",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/books?q=Designing&availableOnly=false" }
+    },
+    {
+      "name": "Analytics - Executive Overview",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/analytics/overview" }
+    }
+  ]
+}

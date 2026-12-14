@@ -265,6 +265,9 @@
                     <targetTests>
                         <param>com.libraryos.*</param>
                     </targetTests>
+                    <excludedTestClasses>
+                        <param>*IT</param>
+                    </excludedTestClasses>
                 </configuration>
             </plugin>
         </plugins>

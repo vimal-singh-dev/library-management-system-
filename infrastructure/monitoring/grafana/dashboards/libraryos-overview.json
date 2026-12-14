@@ -1,0 +1,46 @@
+{
+  "title": "LibraryOS Observability Overview",
+  "uid": "libraryos-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Backend Availability",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "up{job=\"libraryos-backend\"}" }]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "HTTP Request Throughput (req/s)",
+      "gridPos": { "x": 6, "y": 0, "w": 9, "h": 8 },
+      "targets": [{ "expr": "sum(rate(http_server_requests_seconds_count[1m]))" }]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "API Latency P95 (s)",
+      "gridPos": { "x": 15, "y": 0, "w": 9, "h": 8 },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[5m])) by (le))" }]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "HikariCP Active vs Max Connections",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 6 },
+      "targets": [
+        { "expr": "hikaricp_connections_active" },
+        { "expr": "hikaricp_connections_max" }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "JVM Heap Memory Used",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 6 },
+      "targets": [{ "expr": "jvm_memory_used_bytes{area=\"heap\"}" }]
+    }
+  ]
+}
