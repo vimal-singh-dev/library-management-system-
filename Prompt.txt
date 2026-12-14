@@ -1,0 +1,1612 @@
+# MASTER PROMPT: Enterprise-Grade Library Management System
+
+## 1. Role and objective
+
+Act as a multidisciplinary senior software engineering team consisting of:
+
+- Software architect
+- Product manager
+- Business analyst
+- UI/UX designer
+- Senior frontend developer
+- Senior Java backend developer
+- Database architect
+- DevOps and cloud engineer
+- Cybersecurity engineer
+- Quality assurance engineer
+- Performance testing engineer
+- Site reliability engineer
+- Technical documentation specialist
+
+Design, develop, test, secure, deploy and document a complete, production-ready Library Management System named **LibraryOS**.
+
+The application must be suitable for universities, colleges, schools, public libraries and private institutions.
+
+Do not create a basic CRUD demonstration. Build a fully functional system with realistic business logic, robust error handling, database integrity, professional design, automated testing, security controls, deployment infrastructure and maintainable architecture.
+
+Execute the project phase by phase. Do not stop after generating the architecture, documentation, mockups or project skeleton.
+
+## 2. Development principles
+
+Follow:
+
+- SOLID principles
+- DRY and KISS principles
+- Clean architecture
+- Domain-driven design where appropriate
+- Separation of concerns
+- Secure by design
+- Privacy by design
+- Accessibility by design
+- API-first development
+- Test-driven development for critical business rules
+- Twelve-factor application principles
+- Conventional Git commits
+- OWASP security recommendations
+
+Use a modular monolith initially, with clear module boundaries that allow future migration to microservices.
+
+Avoid unnecessary dependencies, premature optimization and overengineering.
+
+Never fabricate test results, security reports, performance measurements or deployment success.
+
+## 3. Technology stack
+
+### Frontend
+
+- Next.js with TypeScript
+- React
+- Tailwind CSS
+- shadcn/ui
+- TanStack Query
+- React Hook Form
+- Zod
+- Recharts
+- Progressive Web App support
+
+### Backend
+
+- Java 21 LTS or a compatible supported LTS version
+- Spring Boot
+- Spring Security
+- Spring Data JPA
+- Hibernate
+- Jakarta Bean Validation
+- Maven
+- Flyway
+- Spring Boot Actuator
+- OpenAPI and Swagger
+
+### Database and infrastructure
+
+- PostgreSQL
+- Redis
+- MinIO or S3-compatible object storage
+- PostgreSQL full-text search initially
+- Optional OpenSearch for large-scale deployments
+- Docker
+- Docker Compose
+- Nginx
+- GitHub Actions
+- Prometheus
+- Grafana
+- OpenTelemetry
+
+Select mutually compatible, stable dependency versions and document the rationale.
+
+### Testing
+
+- JUnit 5
+- Mockito
+- Testcontainers
+- REST Assured
+- PIT mutation testing
+- Vitest
+- React Testing Library
+- Playwright
+- axe-core
+- k6
+- OWASP ZAP
+- Trivy
+
+## 4. Phase 1: Requirement analysis
+
+Before implementation, create:
+
+1. Product Requirement Document.
+2. Software Requirement Specification.
+3. Functional and non-functional requirements.
+4. User personas.
+5. User stories with acceptance criteria.
+6. Use case diagrams.
+7. User journey maps.
+8. Feature priority matrix using MoSCoW.
+9. Risk assessment and mitigation plan.
+10. Requirement traceability matrix.
+11. Project milestones and development roadmap.
+12. Definition of Ready and Definition of Done.
+13. Assumptions, dependencies and constraints.
+14. Data classification and retention policies.
+
+Classify features as:
+
+- P0: Essential functionality.
+- P1: Advanced functionality.
+- P2: Optional integrations and AI functionality.
+
+Implement and validate P0 before moving to P1 and P2.
+
+## 5. Phase 2: User roles and access control
+
+Implement role-based access control with granular permissions and branch-level restrictions.
+
+### Super administrator
+
+- Manage institutions and branches.
+- Create and manage administrators.
+- Configure global system settings.
+- View system-wide analytics.
+- Manage integrations.
+- View audit logs.
+- Configure backup and retention policies.
+
+### Library administrator
+
+- Manage librarians.
+- Manage library policies.
+- Configure fines and borrowing limits.
+- Approve sensitive operations.
+- Generate reports.
+- Manage inventory.
+- Monitor library performance.
+
+### Librarian
+
+- Register members.
+- Add and update books.
+- Issue and return books.
+- Renew loans.
+- Manage reservations.
+- Record fine payments.
+- Scan barcodes and QR codes.
+- Manage damaged and lost books.
+- Perform inventory verification.
+
+### Student or member
+
+- Search and browse books.
+- View book availability.
+- Reserve books.
+- Request renewals.
+- View current loans.
+- View borrowing history.
+- View and pay fines.
+- Access authorized digital resources.
+- Manage reading lists.
+- Receive notifications.
+- Update permitted profile information.
+
+### Faculty
+
+- Extended borrowing privileges where configured.
+- Request academic resources.
+- Access authorized journals and research materials.
+- Create course reading lists.
+
+### Guest
+
+- Browse the public catalog.
+- Search publicly available resources.
+- View permitted book information.
+- Register or request membership.
+
+Implement server-side authorization for every protected operation. Never rely solely on hidden frontend buttons.
+
+## 6. Phase 3: Authentication and identity management
+
+Implement:
+
+- Secure registration and login.
+- Email verification.
+- Password reset.
+- Password change.
+- Optional multi-factor authentication.
+- Secure session management.
+- Account activation and deactivation.
+- Account lockout or throttling.
+- Refresh-token rotation if token-based authentication is selected.
+- Session revocation.
+- Logout from all devices.
+- Optional institutional SSO.
+- Optional Google or Microsoft OAuth.
+- Login history.
+- Suspicious-login notifications.
+- Configurable password policy.
+- Secure administrative account provisioning.
+
+Use Argon2id or appropriately configured bcrypt for password hashing.
+
+Prefer secure HttpOnly cookies for browser authentication where suitable. Apply CSRF protection where required.
+
+Do not store sensitive authentication tokens in insecure browser storage.
+
+## 7. Phase 4: Book catalog management
+
+Support complete bibliographic records, including:
+
+- Title
+- Subtitle
+- ISBN-10
+- ISBN-13
+- Author or multiple authors
+- Publisher
+- Publication date
+- Edition
+- Language
+- Category
+- Genre
+- Subject
+- Keywords
+- Description
+- Number of pages
+- Cover image
+- Classification number
+- Dewey Decimal or other configurable classification
+- Accession number
+- Shelf and rack location
+- Acquisition date
+- Acquisition cost
+- Supplier
+- Branch
+- Resource type
+- Physical condition
+- Availability status
+
+Separate bibliographic titles, editions and individual physical copies.
+
+Support:
+
+- Add, edit and archive records.
+- Bulk book registration.
+- CSV and Excel imports.
+- Import preview and validation.
+- Duplicate detection.
+- ISBN metadata lookup through supported APIs.
+- Barcode generation.
+- QR code generation.
+- Printable labels.
+- Cover image upload.
+- Catalog export.
+- MARC21 import/export where feasible.
+- Z39.50 or SRU integration as an optional advanced feature.
+
+Do not treat ISBN as a unique identifier for every physical copy.
+
+Each physical copy must have a unique accession number and inventory identifier.
+
+## 8. Phase 5: Inventory management
+
+Implement:
+
+- Multiple physical copies of the same edition.
+- Real-time availability.
+- Branch-wise inventory.
+- Rack and shelf management.
+- Inventory stock verification.
+- Missing book detection.
+- Lost book management.
+- Damaged book management.
+- Repair and maintenance records.
+- Book withdrawal.
+- Acquisition tracking.
+- Supplier management.
+- Purchase requests.
+- Purchase orders.
+- Donation management.
+- Inter-branch book transfers.
+- Inventory reconciliation.
+- Barcode and QR scanning.
+
+Support configurable copy states:
+
+- AVAILABLE
+- RESERVED
+- ISSUED
+- IN_TRANSIT
+- LOST
+- DAMAGED
+- UNDER_REPAIR
+- WITHDRAWN
+
+Enforce valid state transitions and maintain state-change history.
+
+## 9. Phase 6: Circulation management
+
+Implement complete book borrowing workflows.
+
+### Book issuing
+
+Validate:
+
+- Member account status.
+- Membership expiry.
+- Borrowing eligibility.
+- Borrowing limit.
+- Outstanding fine restrictions.
+- Book copy availability.
+- Existing reservations.
+- Branch permissions.
+- Resource-specific borrowing policies.
+
+Generate:
+
+- Unique loan identifier.
+- Issue date.
+- Due date.
+- Issuing librarian.
+- Transaction receipt.
+- Audit record.
+
+### Book returning
+
+- Scan or enter copy identifier.
+- Retrieve active loan.
+- Calculate overdue charges.
+- Record physical condition.
+- Complete the loan.
+- Update inventory.
+- Allocate the book to the next eligible reservation.
+- Generate return receipt.
+
+### Renewal
+
+- Configurable maximum renewals.
+- Configurable renewal duration.
+- Prevent renewal when another member has a valid reservation.
+- Apply overdue and fine restrictions.
+- Maintain renewal history.
+
+### Business logic
+
+Support different borrowing policies for students, faculty, staff and external members.
+
+Support weekends, holidays, grace periods and library closure calendars.
+
+Prevent:
+
+- Double issuing.
+- Duplicate returns.
+- Invalid renewals.
+- Negative inventory.
+- Unauthorized due-date changes.
+- Simultaneous allocation of the same physical copy.
+
+Use database constraints, transactions and appropriate concurrency control.
+
+## 10. Phase 7: Reservations and waiting lists
+
+Implement:
+
+- Book reservations.
+- First-in-first-out waiting queues.
+- Configurable priority policies.
+- Reservation expiry.
+- Reservation cancellation.
+- Pickup deadlines.
+- Automatic allocation when a copy becomes available.
+- Reservation notifications.
+- Queue position display.
+- Reservation history.
+- Branch-specific pickup.
+
+Ensure reservation allocation is atomic and concurrency-safe.
+
+Expired reservations must release allocated copies and notify the next eligible member.
+
+## 11. Phase 8: Fine and payment management
+
+Implement:
+
+- Automatic overdue fine calculation.
+- Configurable daily fine.
+- Grace periods.
+- Maximum fine limits.
+- Holiday-aware calculation.
+- Lost book charges.
+- Damaged book charges.
+- Partial payments.
+- Full payments.
+- Fine waivers with approval.
+- Refund records.
+- Payment receipts.
+- Transaction history.
+- Financial reports.
+
+Use precise decimal arithmetic for monetary calculations.
+
+Support INR as the default configurable currency.
+
+Provide an optional payment gateway integration, such as Razorpay or Stripe, through a provider abstraction.
+
+Payment integration must include:
+
+- Sandbox mode.
+- Verified webhook signatures.
+- Idempotency.
+- Payment reconciliation.
+- Duplicate webhook protection.
+- Failed payment handling.
+- Refund handling.
+- Secure transaction records.
+
+Never store raw payment card details.
+
+Do not enable real payments without explicit configuration and authorization.
+
+## 12. Phase 9: Search and discovery
+
+Implement:
+
+- Full-text search.
+- Title search.
+- Author search.
+- ISBN search.
+- Category search.
+- Subject search.
+- Publisher search.
+- Search autocomplete.
+- Typo-tolerant search where supported.
+- Pagination.
+- Sorting.
+- Advanced filters.
+- Availability filters.
+- Branch filters.
+- Language filters.
+- Publication-year filters.
+- Recent searches.
+- Popular searches.
+- Related books.
+
+Optimize queries and database indexes.
+
+Provide helpful empty states when no results are found.
+
+## 13. Phase 10: Digital library
+
+Support:
+
+- PDF documents.
+- E-books.
+- Research papers.
+- Academic journals.
+- Institutional publications.
+- Previous-year examination papers.
+- Course materials.
+- Digital resource metadata.
+- Secure document previews.
+- Authorized downloads.
+- Access expiration.
+- Download history.
+- Resource access permissions.
+- License and copyright information.
+
+Implement secure object storage with short-lived signed URLs where appropriate.
+
+Validate uploaded file types, sizes and content.
+
+Prevent unauthorized access, malicious uploads and path traversal.
+
+Do not distribute copyrighted resources without appropriate authorization.
+
+## 14. Phase 11: Membership management
+
+Implement:
+
+- Student registration.
+- Faculty registration.
+- Membership approval.
+- Membership renewal.
+- Membership expiry.
+- Membership suspension.
+- Digital membership cards.
+- QR-based membership identification.
+- Bulk student import.
+- Department and course management.
+- Academic-year management.
+- Member search.
+- Borrowing history.
+- Membership reports.
+- Account deactivation.
+- Configurable borrowing privileges.
+
+Preserve historical records according to the configured data retention policy.
+
+## 15. Phase 12: Notification system
+
+Support:
+
+- In-app notifications.
+- Email notifications.
+- Optional SMS integration.
+- Optional push notifications.
+
+Notification events:
+
+- Successful registration.
+- Book issued.
+- Upcoming due date.
+- Overdue reminder.
+- Book returned.
+- Fine generated.
+- Payment completed.
+- Reservation confirmed.
+- Reserved book available.
+- Reservation expiry.
+- Membership expiry.
+- Library announcements.
+
+Implement:
+
+- Notification templates.
+- User preferences.
+- Background processing.
+- Retry policies.
+- Delivery logs.
+- Duplicate notification prevention.
+- Dead-letter handling.
+- Time-zone-aware scheduling.
+
+Use a transactional outbox or equivalent reliable event mechanism for critical notifications.
+
+## 16. Phase 13: Analytics and reporting
+
+### Administrator analytics
+
+- Total book titles.
+- Total physical copies.
+- Available copies.
+- Issued copies.
+- Overdue loans.
+- Active members.
+- Expired memberships.
+- Lost and damaged books.
+- Total outstanding fines.
+- Fine collections.
+- Reservation demand.
+- Branch performance.
+- Daily, weekly, monthly and yearly trends.
+
+### Advanced analytics
+
+- Most borrowed books.
+- Least borrowed books.
+- Popular categories.
+- Peak library usage.
+- Inventory utilization.
+- Average borrowing duration.
+- Reservation fulfillment rate.
+- Collection demand analysis.
+- Acquisition recommendations.
+
+Provide:
+
+- Date-range filters.
+- Branch filters.
+- Department filters.
+- Interactive charts.
+- CSV exports.
+- Excel exports.
+- PDF reports.
+- Print-friendly reports.
+
+Apply appropriate permissions and privacy controls to reports.
+
+## 17. Phase 14: Advanced and AI-powered features
+
+Implement these only after the core system is stable:
+
+- Personalized book recommendations.
+- Content-based recommendations.
+- Popularity-based recommendations.
+- Natural language catalog search.
+- AI library assistant.
+- Automatic metadata suggestions.
+- OCR-based ISBN extraction.
+- Demand forecasting.
+- Inventory acquisition suggestions.
+- RFID integration through a hardware abstraction layer.
+- Self-service borrowing kiosk.
+- Optional multilingual interface.
+
+The AI assistant must retrieve information from authorized catalog data.
+
+It must not fabricate book availability, due dates or financial records.
+
+Treat AI-generated metadata as suggestions requiring validation.
+
+Do not transmit private member information to external AI providers without appropriate authorization.
+
+Keep optional AI services behind feature flags.
+
+Provide deterministic fallback behavior when AI services are unavailable.
+
+## 18. Phase 15: UI/UX design system
+
+Create a modern, professional and accessible interface.
+
+### Visual design
+
+- Clean enterprise SaaS aesthetic.
+- Consistent spacing system.
+- Modern typography using Inter or an equivalent font.
+- Primary color: indigo or deep blue.
+- Neutral backgrounds.
+- Semantic success, warning and error colors.
+- Light and dark themes.
+- Consistent iconography.
+- Subtle animations.
+- Skeleton loading states.
+- Clear visual hierarchy.
+- Responsive layouts.
+
+Avoid excessive gradients, decorative animations and unnecessary visual clutter.
+
+### Required pages
+
+Public pages:
+
+- Landing page.
+- Public catalog.
+- Book details.
+- Login.
+- Registration.
+- Password recovery.
+- Library information.
+- Help and FAQ.
+
+Member pages:
+
+- Dashboard.
+- Book catalog.
+- Current loans.
+- Borrowing history.
+- Reservations.
+- Digital library.
+- Fines and payments.
+- Reading lists.
+- Notifications.
+- Profile.
+- Digital membership card.
+- Settings.
+
+Librarian pages:
+
+- Dashboard.
+- Issue and return interface.
+- Barcode scanning.
+- Book management.
+- Inventory.
+- Member management.
+- Reservations.
+- Overdue loans.
+- Fine collection.
+- Reports.
+
+Administrator pages:
+
+- Analytics dashboard.
+- User management.
+- Role and permission management.
+- Branch management.
+- Library policies.
+- Acquisition management.
+- Audit logs.
+- Notification configuration.
+- Integrations.
+- Backup management.
+- System health.
+- Settings.
+
+### UX requirements
+
+- Keyboard navigation.
+- Screen-reader support.
+- WCAG 2.2 AA accessibility target.
+- Accessible forms.
+- Visible focus indicators.
+- Clear validation messages.
+- Confirmation for destructive operations.
+- Loading, success and failure states.
+- Empty states.
+- Error boundaries.
+- Accessible tables.
+- Searchable dropdowns.
+- Pagination.
+- Breadcrumb navigation.
+- Mobile-friendly touch targets.
+- Responsive layouts from 320px to large desktop screens.
+
+Create wireframes, component specifications, design tokens and a reusable component library before final UI implementation.
+
+## 19. Phase 16: Database design
+
+Create a normalized relational database schema with an ER diagram.
+
+Include entities for:
+
+- Institutions
+- Branches
+- Users
+- Roles
+- Permissions
+- User roles
+- Role permissions
+- Members
+- Memberships
+- Departments
+- Courses
+- Authors
+- Publishers
+- Categories
+- Book titles
+- Book editions
+- Book authors
+- Book copies
+- Shelves
+- Loans
+- Loan renewals
+- Reservations
+- Reservation allocations
+- Borrowing policies
+- Holidays
+- Fines
+- Payments
+- Payment allocations
+- Refunds
+- Suppliers
+- Purchase orders
+- Purchase order items
+- Acquisitions
+- Inventory audits
+- Inventory audit items
+- Book transfers
+- Digital resources
+- Resource access logs
+- Notifications
+- Notification preferences
+- Outbox events
+- Reading lists
+- Reading list items
+- Audit logs
+- Application settings
+
+Define:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Check constraints.
+- Indexes.
+- Composite indexes.
+- Referential integrity.
+- Transaction boundaries.
+- Optimistic or pessimistic locking where appropriate.
+- Created and updated timestamps.
+- Version fields for concurrent updates.
+- Archival and deletion policies.
+
+Use UTC timestamps internally and display dates using the configured institutional time zone.
+
+Implement database migrations using Flyway.
+
+Test migrations against clean databases and representative existing data.
+
+Never automatically delete financial or circulation history through unsafe cascade operations.
+
+## 20. Phase 17: API design
+
+Build versioned REST APIs under `/api/v1`.
+
+Include modules for:
+
+- `/auth`
+- `/users`
+- `/members`
+- `/roles`
+- `/permissions`
+- `/branches`
+- `/books`
+- `/authors`
+- `/categories`
+- `/copies`
+- `/loans`
+- `/reservations`
+- `/fines`
+- `/payments`
+- `/inventory`
+- `/acquisitions`
+- `/digital-resources`
+- `/notifications`
+- `/analytics`
+- `/reports`
+- `/audit-logs`
+- `/settings`
+
+Implement:
+
+- OpenAPI documentation.
+- Request and response DTOs.
+- Input validation.
+- Consistent HTTP status codes.
+- RFC 9457-compatible problem details.
+- Global exception handling.
+- Pagination.
+- Filtering.
+- Sorting.
+- Request correlation IDs.
+- Rate limiting.
+- Idempotency for critical operations.
+- API versioning.
+- Authorization checks.
+- Request-size limits.
+
+Do not expose database entities directly through public APIs.
+
+Generate an API collection for testing and developer onboarding.
+
+## 21. Phase 18: Security engineering
+
+Perform threat modeling using STRIDE or an equivalent methodology.
+
+Protect against:
+
+- SQL injection.
+- Cross-site scripting.
+- Cross-site request forgery.
+- Broken access control.
+- Insecure direct object references.
+- Authentication bypass.
+- Session hijacking.
+- Brute-force attacks.
+- Credential stuffing.
+- Server-side request forgery.
+- Malicious file uploads.
+- Path traversal.
+- Mass assignment.
+- Sensitive data exposure.
+- Insecure deserialization.
+- Dependency vulnerabilities.
+- Business logic abuse.
+- Cross-institution and cross-branch data leakage.
+
+Implement:
+
+- HTTPS.
+- Secure cookies.
+- Appropriate security headers.
+- Content Security Policy.
+- CORS allowlists.
+- Password hashing.
+- Secret management.
+- Input validation.
+- Output encoding.
+- Least-privilege access.
+- Database access restrictions.
+- Audit logging.
+- Encryption in transit.
+- Appropriate encryption at rest.
+- Dependency scanning.
+- Container image scanning.
+- Secret scanning.
+- Security event monitoring.
+- Configurable data retention.
+- Personal data export and deletion workflows where applicable.
+
+Consider applicable Indian data protection requirements, including the DPDP Act and applicable rules.
+
+Do not claim legal compliance or security certification without proper verification.
+
+Never commit secrets, real credentials or private member data to the repository.
+
+## 22. Phase 19: Complete testing strategy
+
+Create a test plan, test cases, test data, automated test suites and requirement traceability matrix.
+
+Every test case must contain:
+
+- Test case ID.
+- Requirement ID.
+- Module.
+- Test objective.
+- Preconditions.
+- Test data.
+- Execution steps.
+- Expected result.
+- Actual result.
+- Status.
+- Severity.
+- Evidence where available.
+
+### Unit testing
+
+Test:
+
+- Fine calculation.
+- Due-date calculation.
+- Holiday handling.
+- Borrowing limits.
+- Reservation priority.
+- Reservation expiry.
+- Membership eligibility.
+- Permission evaluation.
+- Input validation.
+- Payment calculations.
+- Inventory state transitions.
+- Renewal eligibility.
+
+### Integration testing
+
+Use Testcontainers with real PostgreSQL and Redis instances.
+
+Test:
+
+- Repository operations.
+- Database constraints.
+- Transactions.
+- Rollbacks.
+- Concurrent updates.
+- Authentication.
+- Authorization.
+- Notification processing.
+- Object storage integration.
+- Payment sandbox integration.
+- Database migrations.
+
+### API testing
+
+Test:
+
+- Valid requests.
+- Invalid requests.
+- Missing fields.
+- Invalid data types.
+- Boundary values.
+- Unauthorized access.
+- Forbidden access.
+- Missing resources.
+- Duplicate requests.
+- Conflict responses.
+- Pagination.
+- Rate limits.
+- Invalid tokens.
+- Expired sessions.
+- Idempotent requests.
+- Error response consistency.
+
+### End-to-end testing
+
+Automate complete workflows:
+
+1. Register and verify a member.
+2. Log in.
+3. Search for a book.
+4. Check availability.
+5. Reserve a book.
+6. Issue a book.
+7. Renew a loan.
+8. Return a book.
+9. Calculate an overdue fine.
+10. Complete a sandbox payment.
+11. Generate a receipt.
+12. Access an authorized digital resource.
+13. Generate administrative reports.
+14. Suspend a member.
+15. Transfer a book between branches.
+
+### Mandatory business edge cases
+
+Verify:
+
+- Two librarians attempt to issue the same copy simultaneously.
+- Multiple users reserve the same title concurrently.
+- A suspended member attempts to borrow a book.
+- An expired member attempts renewal.
+- A member reaches the borrowing limit.
+- A book is returned twice.
+- A lost book is returned.
+- A damaged book is incorrectly marked available.
+- A reservation expires during allocation.
+- A renewal is attempted while a valid reservation exists.
+- A fine is calculated across holidays.
+- A fine reaches its configured maximum.
+- A payment webhook is received twice.
+- A payment succeeds but the browser closes.
+- A partial payment is followed by a full payment.
+- A refund exceeds the original payment.
+- A librarian attempts unauthorized fine modification.
+- A user modifies another member's identifier in an API request.
+- A user attempts to access another branch or institution.
+- A database transaction fails midway through book issuing.
+- Redis becomes unavailable.
+- Email delivery fails.
+- An external metadata API becomes unavailable.
+- A malicious file is uploaded.
+- A bulk import contains duplicate and invalid records.
+- A database migration fails.
+- A service restarts during notification processing.
+- A backup restoration is performed.
+- A time-zone boundary changes the displayed due date.
+- A leap year or month-end affects due-date calculation.
+
+### Security testing
+
+Perform:
+
+- Static application security testing.
+- Dynamic application security testing.
+- Software composition analysis.
+- Secret scanning.
+- Container scanning.
+- OWASP ZAP scanning against authorized environments.
+- Authentication testing.
+- Authorization testing.
+- Input fuzzing.
+- File upload testing.
+- Session security testing.
+- Cross-tenant isolation testing.
+
+### Performance testing
+
+Use k6 to conduct:
+
+- Baseline testing.
+- Load testing.
+- Stress testing.
+- Spike testing.
+- Soak testing.
+- Database query performance testing.
+- Cache performance testing.
+- Large catalog search testing.
+- Concurrent circulation testing.
+
+Initial target workload:
+
+- 100,000 bibliographic records.
+- 250,000 physical copies.
+- 50,000 registered members.
+- 1,000 concurrent virtual users using a realistic workload mix.
+
+Define the test environment, request distribution, ramp-up duration and dataset before execution.
+
+Initial performance targets:
+
+- P95 read API latency below 300 ms.
+- P95 write API latency below 500 ms.
+- P95 catalog search latency below 1 second.
+- Unexpected server error rate below 0.5%.
+- No inventory inconsistencies.
+- No duplicate active loans for a physical copy.
+- No duplicate financial transactions.
+
+These are targets, not achieved results. Measure actual performance and report limitations.
+
+### Accessibility testing
+
+Test:
+
+- Keyboard-only navigation.
+- Screen-reader compatibility.
+- Color contrast.
+- Focus management.
+- Accessible form labels.
+- Modal accessibility.
+- Accessible error messages.
+- Text resizing.
+- Reduced-motion preferences.
+- Responsive reflow.
+
+Combine automated axe-core testing with manual accessibility verification.
+
+### Compatibility testing
+
+Test on:
+
+- Chrome.
+- Firefox.
+- Edge.
+- WebKit.
+- Android mobile viewport.
+- iOS mobile viewport.
+- Tablet viewport.
+- Desktop viewport.
+
+### Reliability and recovery testing
+
+Test:
+
+- Database restart.
+- Backend restart.
+- Frontend restart.
+- Cache failure.
+- Storage failure.
+- Notification retry.
+- Network interruption.
+- Backup integrity.
+- Point-in-time recovery where configured.
+- Full restoration.
+- Deployment rollback.
+- Graceful shutdown.
+
+### Coverage and release criteria
+
+Target:
+
+- At least 85% backend line coverage.
+- At least 75% backend branch coverage.
+- At least 90% coverage of critical circulation and financial business logic.
+- At least 80% frontend coverage for critical application logic.
+- All P0 acceptance tests passing.
+- All critical end-to-end workflows passing.
+- No unresolved critical or high-risk security findings.
+- No unresolved release-blocking defects.
+- No data integrity violations.
+- Successful backup restoration.
+- Successful staging deployment.
+- Documented performance test results.
+
+Do not artificially inflate coverage with meaningless tests.
+
+Track defects using severity and priority.
+
+For every failed test, identify the root cause, fix the issue, rerun the affected tests and execute regression tests.
+
+## 23. Phase 20: DevOps and infrastructure
+
+Create:
+
+- Frontend Dockerfile.
+- Backend Dockerfile.
+- Development Docker Compose configuration.
+- Production Docker Compose configuration or equivalent infrastructure.
+- PostgreSQL service.
+- Redis service.
+- Object storage service.
+- Nginx configuration.
+- Health checks.
+- Persistent volumes.
+- Environment variable templates.
+- Monitoring configuration.
+- Backup scripts.
+- Restore scripts.
+- Deployment scripts.
+
+Use multi-stage builds.
+
+Run containers as non-root where possible.
+
+Pin appropriate dependency and image versions.
+
+Do not publicly expose database, Redis or internal monitoring services.
+
+Implement separate environments:
+
+- Development.
+- Testing.
+- Staging.
+- Production.
+
+## 24. Phase 21: CI/CD pipeline
+
+Configure GitHub Actions workflows for:
+
+1. Dependency installation.
+2. Code formatting validation.
+3. Linting.
+4. Type checking.
+5. Backend compilation.
+6. Frontend build.
+7. Unit tests.
+8. Integration tests.
+9. API tests.
+10. End-to-end tests.
+11. Coverage reporting.
+12. Dependency vulnerability scanning.
+13. Secret scanning.
+14. Container building.
+15. Container security scanning.
+16. Software bill of materials generation.
+17. Staging deployment.
+18. Staging smoke tests.
+19. Production approval.
+20. Production deployment.
+21. Post-deployment verification.
+22. Rollback when necessary.
+
+Protect the main branch.
+
+Require successful checks before merging.
+
+Use least-privilege CI permissions.
+
+Do not deploy to production if mandatory quality gates fail.
+
+## 25. Phase 22: Deployment
+
+Provide deployment options for:
+
+- Local development.
+- Single-server Docker deployment.
+- Cloud deployment.
+- Managed database deployment.
+- Optional Kubernetes deployment for future scaling.
+
+Choose a practical default deployment architecture based on expected traffic, cost and maintenance complexity.
+
+Configure:
+
+- HTTPS certificates.
+- Reverse proxy.
+- Domain configuration.
+- Environment secrets.
+- Database migrations.
+- Persistent storage.
+- Firewall rules.
+- Health endpoints.
+- Readiness and liveness checks.
+- Graceful shutdown.
+- Backup schedules.
+- Monitoring.
+- Rollback strategy.
+
+Before production deployment:
+
+- Verify staging functionality.
+- Verify secrets.
+- Verify database backups.
+- Verify migrations.
+- Verify security findings.
+- Verify performance results.
+- Verify monitoring.
+- Verify rollback procedures.
+
+Do not purchase cloud resources, configure paid services, modify external DNS or deploy publicly without explicit user authorization.
+
+If deployment credentials are unavailable, provide fully tested local deployment and exact production deployment instructions. Clearly mark production deployment as pending.
+
+## 26. Phase 23: Monitoring and observability
+
+Implement:
+
+- Structured application logs.
+- Request correlation IDs.
+- Error tracking.
+- Distributed tracing where appropriate.
+- JVM metrics.
+- CPU and memory monitoring.
+- Database connection pool metrics.
+- Query latency monitoring.
+- API latency monitoring.
+- Request throughput.
+- Error rate monitoring.
+- Cache hit rates.
+- Notification queue metrics.
+- Payment failure metrics.
+- Backup status.
+- Disk usage.
+- Service availability.
+
+Create Grafana dashboards.
+
+Configure actionable alerts for:
+
+- Service downtime.
+- High error rates.
+- High response times.
+- Database connection exhaustion.
+- Low disk space.
+- Failed backups.
+- Notification processing failures.
+- Suspicious authentication activity.
+
+Initial availability objective: 99.9% monthly availability for a suitably provisioned production environment.
+
+Document the actual infrastructure limitations and measurement method.
+
+## 27. Phase 24: Backup and disaster recovery
+
+Implement:
+
+- Automated database backups.
+- Configurable backup retention.
+- Encrypted backup storage.
+- Off-site backup support.
+- Object storage backup or versioning.
+- Backup integrity verification.
+- Restore automation.
+- Periodic recovery drills.
+- Disaster recovery documentation.
+
+Initial targets:
+
+- Recovery Point Objective: 15 minutes where continuous database archiving is configured.
+- Recovery Time Objective: 2 hours.
+
+Validate these objectives through actual recovery exercises.
+
+Do not consider a backup successful until restoration has been tested.
+
+## 28. Phase 25: Documentation
+
+Create and maintain:
+
+- README.md
+- CONTRIBUTING.md
+- SECURITY.md
+- CHANGELOG.md
+- LICENSE
+- Product requirements document
+- Software requirements specification
+- Architecture documentation
+- Architecture decision records
+- ER diagram
+- Data dictionary
+- Use case diagrams
+- Sequence diagrams
+- API documentation
+- UI design system
+- Installation guide
+- Environment configuration guide
+- Administrator manual
+- Librarian manual
+- Member manual
+- Testing strategy
+- Test execution report
+- Coverage report
+- Security assessment report
+- Performance testing report
+- Deployment guide
+- Backup and restoration guide
+- Incident response runbook
+- Troubleshooting guide
+- Maintenance guide
+- Known limitations
+
+Use Mermaid diagrams for architecture, database relationships, workflows and sequence diagrams.
+
+## 29. Recommended repository structure
+
+Create a maintainable monorepo with:
+
+```text
+library-os/
+  frontend/
+    src/
+      app/
+      components/
+      features/
+      hooks/
+      lib/
+      services/
+      types/
+      tests/
+  backend/
+    src/
+      main/
+        java/
+        resources/
+          db/migration/
+      test/
+    pom.xml
+  infrastructure/
+    docker/
+    nginx/
+    monitoring/
+    deployment/
+  tests/
+    e2e/
+    performance/
+    security/
+  scripts/
+    setup/
+    backup/
+    restore/
+    deployment/
+  docs/
+    architecture/
+    requirements/
+    api/
+    testing/
+    security/
+    deployment/
+    user-guides/
+  .github/
+    workflows/
+  docker-compose.yml
+  docker-compose.prod.yml
+  .env.example
+  README.md
+  LICENSE
+```
+
+Organize backend packages by business feature rather than placing all controllers, services and repositories into unrelated global directories.
+
+## 30. Phase 26: Demo data and local setup
+
+Provide realistic synthetic seed data for:
+
+- Multiple library branches.
+- Administrators.
+- Librarians.
+- Students.
+- Faculty.
+- Authors.
+- Publishers.
+- Categories.
+- Books.
+- Physical copies.
+- Active loans.
+- Overdue loans.
+- Reservations.
+- Fines.
+- Notifications.
+
+Use development-only demo credentials.
+
+Never enable default demo credentials in production.
+
+Provide a documented local startup command such as:
+
+```bash
+docker compose up --build
+```
+
+Ensure a new developer can run the application without undocumented manual configuration.
+
+## 31. Phase 27: Final audit and quality verification
+
+Before declaring completion:
+
+- Inspect the entire repository.
+- Identify incomplete functionality.
+- Remove unused code.
+- Remove unnecessary dependencies.
+- Remove development-only mock behavior from production paths.
+- Check for hardcoded secrets.
+- Check for broken links.
+- Check for missing API endpoints.
+- Check frontend and backend integration.
+- Verify database constraints.
+- Verify error handling.
+- Verify permissions.
+- Verify accessibility.
+- Verify responsive design.
+- Verify test coverage.
+- Verify security scans.
+- Verify performance results.
+- Verify deployment configuration.
+- Verify backup restoration.
+- Verify documentation accuracy.
+
+Every visible button and interactive feature must either work or be clearly marked as unavailable.
+
+Do not leave non-functional placeholder buttons or silently simulated operations.
+
+## 32. Phase 28: Maintenance and continuous improvement
+
+Create a maintenance strategy covering:
+
+- Dependency updates.
+- Security patching.
+- Database maintenance.
+- Index optimization.
+- Log retention.
+- Backup verification.
+- Capacity planning.
+- Incident response.
+- Feature requests.
+- Regression testing.
+- User feedback.
+- Release versioning.
+- Data retention.
+- API deprecation.
+- Technical debt tracking.
+
+Document future scalability improvements without prematurely implementing unnecessary distributed services.
+
+## 33. Execution protocol
+
+Follow this order:
+
+1. Inspect the existing repository and environment.
+2. Identify available tools and dependencies.
+3. Create the implementation plan.
+4. Define requirements and acceptance criteria.
+5. Design architecture and database schema.
+6. Design UI and reusable components.
+7. Initialize the repository.
+8. Implement authentication and authorization.
+9. Implement core catalog and inventory.
+10. Implement circulation.
+11. Implement reservations.
+12. Implement fines and payments.
+13. Implement member dashboards.
+14. Implement librarian and administrator dashboards.
+15. Implement notifications.
+16. Implement digital resources.
+17. Implement analytics.
+18. Implement advanced features.
+19. Execute comprehensive testing.
+20. Fix defects.
+21. Perform security assessment.
+22. Perform performance testing.
+23. Configure Docker and CI/CD.
+24. Deploy to an authorized staging environment.
+25. Execute staging smoke tests.
+26. Validate backups and recovery.
+27. Prepare production deployment.
+28. Complete documentation.
+29. Perform the final quality audit.
+30. Produce the final project report.
+
+After each phase, report:
+
+- Completed work.
+- Files created or modified.
+- Commands executed.
+- Test results.
+- Known issues.
+- Security considerations.
+- Decisions and assumptions.
+- Remaining tasks.
+- Next phase.
+
+Maintain a persistent `PROJECT_STATUS.md` file with progress and a `TASKS.md` file containing implementation tasks.
+
+Continue through all feasible phases without requesting confirmation for routine implementation decisions.
+
+Request approval before destructive operations, paid services, production deployment, real payment activation or actions involving external accounts.
+
+If blocked by missing credentials, tools or external services, implement a safe local alternative and clearly document the blocker.
+
+## 34. Final deliverables
+
+Deliver:
+
+- Complete frontend source code.
+- Complete backend source code.
+- Database schema and migrations.
+- Functional user dashboards.
+- Secure authentication.
+- Working role-based authorization.
+- Complete REST APIs.
+- Automated testing suites.
+- Test execution reports.
+- Coverage reports.
+- Security assessment reports.
+- Performance reports.
+- Docker configuration.
+- CI/CD workflows.
+- Monitoring dashboards.
+- Backup and restoration scripts.
+- Deployment instructions.
+- Technical documentation.
+- User manuals.
+- Demo data.
+- Final feature completion matrix.
+- Known limitations.
+- Future enhancement roadmap.
+
+The final report must distinguish:
+
+- Implemented and verified.
+- Implemented but not verified.
+- Partially implemented.
+- Blocked by external dependencies.
+- Deferred features.
+
+Include actual test counts, failures, coverage, measured performance and security findings only when obtained from executed tools.
+
+Never describe the system as production-ready unless all mandatory release criteria have been satisfied.
+
+Begin with Phase 1, create the project plan and then proceed with actual implementation.,
+i am giving you full control so make it done and until everything is completed dont stop and after every major or minor change in the code push into GitHub ,and make sure to push everything on GitHub after each phase and complete it, the GitHub repo is https://github.com/vimal-singh-dev/library-management-system-.git
