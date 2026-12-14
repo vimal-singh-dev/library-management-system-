@@ -1,72 +1,43 @@
 # LibraryOS — Implementation Tasks (`TASKS.md`)
 
-## Phase 1: Requirement Analysis & Foundation
-- [x] Initialize Git repository & configure GitHub remote
-- [x] Write Product Requirements Document (`docs/requirements/01-product-requirements-document.md`)
-- [x] Write Software Requirements Specification (`docs/requirements/02-software-requirements-specification.md`)
-- [x] Write User Personas, User Stories, Use Case Diagrams & Journey Maps (`docs/requirements/03-personas-and-user-journeys.md`)
-- [x] Write Risk Matrix, RTM, Milestones, DoR/DoD & Retention Policy (`docs/requirements/04-risk-traceability-and-dod.md`)
-- [x] Document Tech Stack & Dependency Rationale (`docs/architecture/00-tech-stack-rationale.md`)
-- [x] Create root `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`
+## Phases 1–10 (Core LibraryOS Sections 1–34)
+- [x] Phase 1: Requirement Analysis, PRD, SRS, Personas, Risks, RTM, DoR/DoD
+- [x] Phase 2: Architecture, ADRs, ER Diagram, Sequence Diagrams, UI Design System
+- [x] Phase 3: Backend Core, Flyway V1–V5, IAM, Argon2id, HttpOnly JWT + Refresh Rotation, CSRF, TOTP MFA, RBAC
+- [x] Phase 4: Catalog (Titles/Editions/Copies, FTS+trgm, CSV/Excel/MARC21, Barcodes/QR), Inventory (8-state machine, Transfers, Audits, POs), Digital Library (S3 signed URLs, Tika MIME check)
+- [x] Phase 5: Circulation (`FOR UPDATE` locking, holiday-aware due dates), Reservations (FIFO + expiry), Fines & Payments (`BigDecimal` INR, Sandbox Gateway + HMAC webhook), Membership, Transactional Outbox Notifications
+- [x] Phase 6: Analytics, CSV/PDF Reports, DPDP Controls, Feature-Flagged Catalog Assistant, Dev Demo Seeder
+- [x] Phase 7: Next.js 15 Frontend (34 routes across Public, Member, Librarian, Admin + PWA)
+- [x] Phase 8: Backend Unit (`36/36`), PIT Mutation (`426` mutants), Vitest + `vitest-axe` (`5/5`), Playwright E2E, k6, STRIDE
+- [x] Phase 9: Multi-stage Dockerfiles, Dev/Prod Compose, Nginx, Prometheus/Grafana/Alerts, Backup/Restore, GitHub Actions CI/CD
+- [x] Phase 10: Manuals, API Postman Collection, Runbooks & Initial Reports
 
-## Phase 2: Architecture, Database Design & UI Design System
-- [x] Architecture Documentation & C4/Module Mermaid Diagrams (`docs/architecture/01-system-architecture.md`)
-- [x] Architecture Decision Records (`docs/architecture/adr/`)
-- [x] ER Diagram & Data Dictionary (`docs/architecture/02-database-er-diagram.md`, `03-data-dictionary.md`)
-- [x] Sequence Diagrams (`docs/architecture/04-sequence-diagrams.md`)
-- [x] UI/UX Design System, Tokens, Wireframes & Component Spec (`docs/design/01-ui-design-system.md`, `02-wireframes.md`)
+---
 
-## Phase 3: Backend Core, Database Migrations, Auth & RBAC
-- [x] Initialize Maven Spring Boot 3.4 (Java 21) modular monolith in `backend/`
-- [x] Create Flyway migrations (`V1__init_iam_and_tenancy.sql` through `V5__notification_templates.sql`)
-- [x] Implement Multi-tenancy (Institution/Branch scoping) & Global Exception Handling (RFC 9457 Problem Details)
-- [x] Implement Auth module (Argon2id, HttpOnly JWT + Refresh Rotation, CSRF, Lockout, Email Verification, Password Reset, TOTP MFA, Session Management, Login History)
-- [x] Implement Granular RBAC & `@PreAuthorize` + Branch-level isolation
-
-## Phase 4: Catalog, Inventory & Digital Library
-- [x] Implement Authors, Publishers, Categories, Book Titles, Book Editions, Book Copies (unique accession numbers)
-- [x] Implement PostgreSQL FTS + `pg_trgm` fuzzy search, autocomplete, recent/popular search tracking, related books
-- [x] Implement Barcode (Code128) & QR code generation, CSV/Excel bulk import/export with preview & duplicate detection, MARC21 export
-- [x] Implement Inventory management (8 copy states with transition state machine, transfers, stock audits, suppliers, purchase orders, acquisitions)
-- [x] Implement Digital Library (MinIO S3 signed URLs, magic-byte MIME validation, access permissions, download logs)
-
-## Phase 5: Circulation, Reservations, Fines, Payments & Notifications
-- [x] Implement Borrowing Policies, Holidays & Closure Calendars
-- [x] Implement Circulation (Atomic Issue, Return, Renewal with pessimistic + optimistic locking, condition logging, receipts)
-- [x] Implement Reservations (FIFO queue, priority rules, atomic allocation, expiry scheduler)
-- [x] Implement Fines & Payments (`BigDecimal` INR, holiday-aware fines, cap, waivers with approval, partial/full payments, refunds, Sandbox Gateway + HMAC webhook idempotency)
-- [x] Implement Membership Management (Registration, approval, expiry, suspension, QR digital card, departments/courses/academic years, bulk student import)
-- [x] Implement Notification System (Transactional Outbox, Email/In-App, templates, user preferences, retry + DLQ)
-
-## Phase 6: Analytics, Reports & Optional AI Features
-- [x] Implement Analytics & Reporting (Inventory, circulation, financial, branch trends, CSV/PDF exports)
-- [x] Implement Audit Logs & System Settings (DPDP export/deletion request workflow)
-- [x] Implement Feature-Flagged P2 Features (Catalog-grounded AI assistant with deterministic fallback, recommendations, RFID HAL interface)
-
-## Phase 7: Frontend (Next.js + TypeScript + Tailwind + shadcn/ui + PWA)
-- [x] Initialize Next.js App Router + Tailwind + TanStack Query + RHF + Zod + PWA manifest/SW
-- [x] Build Public Pages (Landing, Public Catalog, Book Details, Login, Register, Verify Email, Forgot Password, Library Info, Help & FAQ)
-- [x] Build Member Portal (Dashboard, Loans, Reservations, Digital Library, Fines/Payments, Reading Lists, Notifications, Digital QR Card, Catalog Assistant, Profile & MFA/DPDP)
-- [x] Build Librarian Workspace (Circulation Desk, Books & Bulk Import/Export, Inventory & Stock Audits, Members, Reservations, Loans, Fine Collection)
-- [x] Build Admin Console (Analytics Dashboard with Recharts, Users & Roles, Branches/Policies/Holidays, Acquisitions/POs/Digital Upload, Audit Logs, System Health & Broadcasts)
-
-## Phase 8: Comprehensive Testing, Security & Performance
-- [x] Backend Unit Tests (`36/36` passing, JaCoCo report generated)
-- [x] Backend PIT Mutation Testing (`426` mutations executed)
-- [x] Backend Testcontainers Integration Suite (`LibraryOsIntegrationIT.java` written — pending Docker daemon)
-- [x] Frontend Unit/Component & WCAG Accessibility Tests (`Vitest + RTL + vitest-axe` `5/5` passing)
-- [x] E2E Playwright + `@axe-core/playwright` Suite (`tests/e2e/library-workflows.spec.ts` written — pending live stack)
-- [x] k6 Performance Scripts & STRIDE Threat Model (`tests/performance/`, `docs/security/01-stride-threat-model.md`)
-
-## Phase 9: DevOps, CI/CD, Monitoring & Backup
-- [x] Dockerfiles (multi-stage, non-root) & `docker-compose.yml` / `docker-compose.prod.yml`
-- [x] Nginx reverse proxy with security headers, CSP, rate limiting, TLS readiness
-- [x] Prometheus, Grafana dashboards & Alerting rules
-- [x] Backup & Restore scripts (`scripts/backup/`, `scripts/restore/`, `scripts/deployment/`)
-- [x] GitHub Actions CI/CD workflow (`.github/workflows/ci-cd.yml`)
-
-## Phase 10: Documentation, Audit & Final Report
-- [x] User Manuals (Admin, Librarian, Member), API Docs & Postman Collection
-- [x] Installation, Backup/DR, Incident Response & Maintenance Guides
-- [x] Test Cases, Coverage/Security/Performance Report & Final Project Report
-- [x] Secret/Placeholder Audit & Final GitHub Push
+## Section 35: Visual Library Seating, Membership, Attendance & Fee Management (Ordered per `35.25`)
+- [x] **35.25.0**: Freeze v1.0 specification & Section 36 control artifacts (`SPECIFICATION.md`, `REQUIREMENTS_TRACEABILITY.md`, `ARCHITECTURE_DECISIONS.md`)
+- [ ] **35.25.1**: Seating & membership requirements integrated into frozen spec & RTM
+- [ ] **35.25.2**: Database schema & Flyway migration (`V6__init_seating_and_study_space.sql` with `btree_gist` exclusions)
+- [ ] **35.25.3**: Floor plan editor backend APIs (`/buildings`, `/floors`, `/rooms`, `/floor-plans`, publish/versioning/import-export)
+- [ ] **35.25.4**: Seat inventory management (`/seats`, `/seat-maintenance`, deletion protection)
+- [ ] **35.25.5**: Visual member registration & document/photo handling
+- [ ] **35.25.6**: Shift management (`/shifts` including cross-midnight & full-day shifts)
+- [ ] **35.25.7**: Membership plan & pricing management (`/membership-plans`, pricing rules, snapshot pricing)
+- [ ] **35.25.8**: Seat allocation engine (`SELECT FOR UPDATE` + `btree_gist` overlap exclusion + recurring occurrence validation)
+- [ ] **35.25.9**: Visual management dashboard (React Konva 2D designer + live seating dashboard + keyboard accessible list view)
+- [ ] **35.25.10**: Seat transfers, pricing adjustments & atomic two-member seat swaps (`/seats/transfer`, `/seats/swap`)
+- [ ] **35.25.11**: Membership billing & invoice engine (`/membership-invoices`)
+- [ ] **35.25.12**: Membership payment collection, partial payments, refunds & sandbox webhooks (`/membership-payments`)
+- [ ] **35.25.13**: Revocable QR membership card generation (CR80 PDF, PNG, A4 bulk PDF, verify endpoint)
+- [ ] **35.25.14**: Attendance management (QR/Barcode/Manual/Kiosk check-in/out, corrections, duplicate prevention)
+- [ ] **35.25.15**: Automated fee deadline reminders (7/3/1/0/+1/+3/+7 day scheduler, dedup, stop-on-payment)
+- [ ] **35.25.16**: Seat reservations, auto-expiring holds & waiting lists (`/seat-reservations`)
+- [ ] **35.25.17**: Real-time WebSocket synchronization (STOMP `/ws`, branch-scoped authenticated topics)
+- [ ] **35.25.18**: Member-facing seating portal (`/member/seating`, privacy-filtered floor plan, self-check-in/out, cards, invoices)
+- [ ] **35.25.19**: Seating occupancy & revenue analytics (`/analytics/occupancy`, `/analytics/membership-revenue`, CSV/Excel/PDF exports)
+- [ ] **35.25.20**: Automated unit, integration & E2E tests (Floor plan, allocation, transfer, billing, cards, attendance, WS)
+- [ ] **35.25.21**: Security & privacy testing (cross-branch, QR forgery/revocation, PII exclusion)
+- [ ] **35.25.22**: Performance testing & k6 benchmarks for 10,000 seats / 500-seat floor loading
+- [ ] **35.25.23**: Deployment updates (Nginx WebSocket upgrade, monitoring metrics, backup verification)
+- [ ] **35.25.24**: Documentation updates (`TEST_REPORT.md`, `SECURITY_REPORT.md`, `PERFORMANCE_REPORT.md`, `DEPLOYMENT_GUIDE.md`, manuals)
+- [ ] **35.25.25**: Final Sections 1–36 quality audit & GitHub push

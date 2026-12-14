@@ -36,7 +36,7 @@ public class DigitalResource {
     @Column(nullable = false)
     private long fileSizeBytes;
 
-    @Column(nullable = false)
+    @Column(name = "checksum_sha256", nullable = false)
     private String checksumSha256;
 
     @Column(nullable = false)

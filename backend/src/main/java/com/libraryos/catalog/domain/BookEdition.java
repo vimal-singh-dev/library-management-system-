@@ -27,6 +27,8 @@ public class BookEdition {
 
     private Integer pages;
     private String coverObjectKey;
+
+    @Column(name = "marc21_raw")
     private String marc21Raw;
 
     @Column(nullable = false)
