@@ -29,6 +29,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,6 +41,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 @Component
+@Order(1)
 @ConditionalOnProperty(name = "libraryos.features.seed-demo-data", havingValue = "true")
 public class DemoDataSeeder implements ApplicationRunner {
 

@@ -2,6 +2,14 @@
 
 All notable changes to **LibraryOS** are documented in this file using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-15
+
+### Fixed
+- **CI/CD & Testcontainers Compatibility**: Added `backend/src/test/resources/docker-java.properties` (`api.version=1.44`) so Testcontainers `1.20.6` negotiates cleanly with Docker Engine `29+` in GitHub Actions `ubuntu-latest` and local Docker.
+- **Deterministic Demo Seeding Order**: Annotated `DemoDataSeeder` with `@Order(1)` so institution/branch/user seed data is always created before `@Order(2) SeatingDemoSeeder` on clean databases.
+- **Catalog Search Ranking & IT Assertions**: Ranked `BookTitleRepository.searchCatalog` matches by title substring + `ts_rank` + `similarity` (`GROUP BY bt.id`) instead of insertion order (`created_at DESC`), and verified both CSRF (`403` without token) and auth (`401` with `.with(csrf())`) in `LibraryOsIntegrationIT`.
+- **GitHub Actions `e2e-smoke` & Security Jobs**: Configured `fetch-depth: 0` for Gitleaks, uploaded `trivy-backend.sarif`, enforced strict Nginx readiness polling (`http://localhost/actuator/health` & `/login`), and passed `BASE_URL=http://localhost` to Playwright (`--workers=1`).
+
 ## [1.0.1] - 2026-12-14
 
 ### Fixed & Verified Live

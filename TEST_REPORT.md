@@ -14,10 +14,10 @@
 - Breakdown:
   - Core LibraryOS (Sections 1–34): `36` passing (`LibraryAssistantServiceTest` 1, `BarcodeAndDigitalSecurityTest` 3, `CirculationServiceUnitTest` 9, `DueDateCalculatorTest` 3, `FinanceServiceUnitTest` 4, `FineCalculationEngineTest` 3, `SandboxPaymentGatewayProviderTest` 1, `AuthSecurityUnitTest` 2, `AuthServiceUnitTest` 3, `CopyStateMachineTest` 4, `ReservationServiceUnitTest` 3)
   - Section 35 Seating & Study-Space: `14` passing (`AttendanceAndReservationUnitTest` 3, `FloorPlanServiceUnitTest` 3, `SeatAllocationEngineUnitTest` 3, `StudyBillingAndCardUnitTest` 5)
-- JaCoCo Coverage (`275` analyzed classes, unit-only excluding integration tests):
-  - Overall Line Coverage: **1,869 / 8,002 (`23.36%`)**
-  - Overall Branch Coverage: **331 / 1,839 (`18.00%`)**
-  - Critical Unit Engines: `DueDateCalculator` (`100%`), `PasswordPolicyValidator` (`100%`), `CopyStateMachine` (`93.75%`), `FineCalculationEngine` (`91.67%`), `SeatAllocationEngine` (`167 / 268` lines = `62.31%` unit-only; controller/repository/analytics classes are excluded from unit mocks and verified live).
+- JaCoCo Coverage (`275` analyzed classes, combined unit + Testcontainers IT):
+  - Overall Line Coverage: **3,392 / 8,002 (`42.39%`)** (unit-only baseline was `23.36%`)
+  - Overall Branch Coverage: **411 / 1,839 (`22.35%`)** (unit-only baseline was `18.00%`)
+  - Critical Unit Engines: `DueDateCalculator` (`100%`), `PasswordPolicyValidator` (`100%`), `CopyStateMachine` (`93.75%`), `FineCalculationEngine` (`91.67%`), `SeatAllocationEngine` (`62.31%` unit-only).
 
 ### 1.2 Backend Mutation Testing (PIT)
 - Command (run on pre-Section 35 30-test baseline): `mvn test-compile org.pitest:pitest-maven:mutationCoverage`
@@ -57,12 +57,18 @@
   6. `seating-workflows.spec.ts:43` — Admin configurable study shifts, membership plans & Seating Occupancy/Revenue BI (`2.1s`).
 - *Note*: Only `chromium` project executed locally (`firefox`, `webkit`, and `mobile-chrome` remain configured for CI).
 
+### 1.6 Backend Testcontainers Integration Suite (`*IT` in Linux Maven Container)
+- Command: `mvn -B verify` inside `maven:3.9.9-eclipse-temurin-21-alpine` with `/var/run/docker.sock` (`backend/src/test/resources/docker-java.properties` pinned to `api.version=1.44` for Docker Engine 29+ compatibility)
+- Result: **50/50 unit tests + 4/4 Testcontainers PostgreSQL integration tests passed, 0 failures, 0 errors, 0 skipped (`BUILD SUCCESS`)**:
+  - `LibraryOsIntegrationIT` (`3/3`): Flyway `V1`–`V6` clean PostgreSQL 16 migration & relevance-ranked catalog FTS search, public/CSRF/auth HTTP boundary assertions, and 2-thread concurrent copy issuance guard (`assertThat(successes).isEqualTo(1)`).
+  - `SeatingIntegrationIT` (`1/1`): Unauthorized `/api/v1/seats` `401` check + PostgreSQL `btree_gist` non-overlapping booking exclusion enforcement.
+
 ---
 
 ## 2. Suites Created & Pending Full CI/Staging Execution
 
 | Suite | File(s) | Execution Status | Blocker / Notes |
 | --- | --- | --- | --- |
-| Integration Tests (`*IT`) | `LibraryOsIntegrationIT.java`, `SeatingIntegrationIT.java` | Compiled; **Testcontainers blocked on Windows host** | Testcontainers `1.20.6` returned `BadRequestException (Status 400)` on Windows Docker Desktop `29.10.1` named pipe even with `DOCKER_HOST`/`DOCKER_API_VERSION=1.44`; run in GitHub Actions Linux CI |
+| Integration Tests (`*IT`) | `LibraryOsIntegrationIT.java`, `SeatingIntegrationIT.java` | **4/4 PASSED** in Linux Docker container (`mvn -B verify`) | Fixed `api.version=1.44`, `@Order(1)` on `DemoDataSeeder`, relevance sort in `BookTitleRepository`, and CSRF assertion; queued on GitHub Actions CI |
 | Cross-Browser E2E (`firefox`, `webkit`, `mobile-chrome`) | `tests/e2e/library-workflows.spec.ts`, `tests/e2e/seating-workflows.spec.ts` | Written & configured (`chromium` `6/6` **PASSED** live) | Additional browser engines pending CI execution |
 | k6 Load & 10k-Seat Benchmark | `tests/performance/k6-workload.js`, `tests/performance/k6-seating-10k.js` | Written & configured | Pending staging environment with `k6` CLI |

@@ -9,8 +9,9 @@
 | Suite / Tool | Command Executed | Scope | Actual Result | Status |
 | --- | --- | --- | --- | --- |
 | **Backend Compilation** | `mvn clean test` / `mvn package` (JDK 21.0.13.1, Maven 3.9.9) | 251 Java source files across Core + Section 35 Seating modules | Compiled with 0 errors | **PASS** |
-| **Backend Unit Tests** | `mvn clean test` (JUnit 5 + Mockito) | 15 unit test classes (`36` Core + `14` Section 35 Seating) | `50` run, `0` failed, `0` errors, `0` skipped | **PASS** |
-| **Backend Code Coverage** | `mvn jacoco:report` | `275` classes analyzed (unit suite only) | Overall `1,869 / 8,002` lines (`23.36%`), `331 / 1,839` branches (`18.00%`). Critical engines: `DueDateCalculator` `100%`, `PasswordPolicyValidator` `100%`, `CopyStateMachine` `93.75%`, `FineCalculationEngine` `91.67%`, `SandboxPaymentGatewayProvider` `90.00%`, `CookieAuthHelper` `95.35%` | **MEASURED (Below 85% gate until `*IT` runs in Linux CI)** |
+| **Backend Unit Tests** | `mvn -B verify` (Surefire, JUnit 5 + Mockito) | 15 unit test classes (`36` Core + `14` Section 35 Seating) | `50` run, `0` failed, `0` errors, `0` skipped | **PASS** |
+| **Testcontainers Integration Tests** | `mvn -B verify` inside Linux `maven:3.9.9` container (`/var/run/docker.sock`, `api.version=1.44`) | `LibraryOsIntegrationIT` (`3`) + `SeatingIntegrationIT` (`1`) on real `postgres:16-alpine` | `4` run, `0` failed, `0` errors, `0` skipped (`BUILD SUCCESS`) | **PASS** |
+| **Backend Code Coverage** | `mvn -B verify` (`jacoco:report`) | `275` classes analyzed (unit + integration) | Overall `3,392 / 8,002` lines (`42.39%`), `411 / 1,839` branches (`22.35%`). Critical engines: `DueDateCalculator` `100%`, `PasswordPolicyValidator` `100%`, `CopyStateMachine` `93.75%`, `FineCalculationEngine` `91.67%`, `SandboxPaymentGatewayProvider` `90.00%`, `CookieAuthHelper` `95.35%` | **MEASURED (Below 85% gate)** |
 | **PIT Mutation Testing** | `mvn org.pitest:pitest-maven:mutationCoverage` | `circulation.service.*`, `finance.service.*`, `inventory.domain.*` (pre-Section 35 baseline) | `426` mutations generated, `87` killed (`20%` overall, `55%` strength on covered lines `318/810`) | **EXECUTED** |
 | **Frontend Lint** | `npm run lint` | Next.js ESLint (`core-web-vitals` + `typescript`) | `0` warnings, `0` errors | **PASS** |
 | **Frontend Typecheck** | `npm run typecheck` | TypeScript `tsc --noEmit` | `0` errors | **PASS** |
@@ -25,7 +26,7 @@
 
 ## 2. Pending / Blocked Verification (CI / Staging Required)
 
-1. **Testcontainers PostgreSQL Integration & Concurrency (`*IT.java`)**: `LibraryOsIntegrationIT` and `SeatingIntegrationIT` failed locally (`mvn failsafe:integration-test`) because Testcontainers `1.20.6` (`docker-java`) returned `BadRequestException (Status 400)` against Windows Docker Desktop `29.10.1` named pipe even with `DOCKER_HOST` / `DOCKER_API_VERSION=1.44`. Configured for Linux Docker Engine in `.github/workflows/ci-cd.yml`.
+1. **Backend Integration Coverage Depth**: `LibraryOsIntegrationIT` (`3/3`) and `SeatingIntegrationIT` (`1/1`) now pass cleanly via `mvn -B verify` (`api.version=1.44`), bringing measured JaCoCo line coverage to `42.39%`; additional service/controller tests are needed to reach the `85%` overall line coverage gate.
 2. **Additional Playwright Browsers (`firefox`, `webkit`, `mobile-chrome`)**: `chromium` `6/6` passed locally; remaining projects are configured in `tests/e2e/playwright.config.ts` for CI.
 3. **k6 Performance Benchmarks (`tests/performance/k6-workload.js`, `k6-seating-10k.js`)**: `k6` CLI is not installed on the local Windows host; target workload (100k titles, 250k copies, 50k members, 10k seats, 1,000 VUs) and latency targets (`P95 read < 300ms`, `write < 500ms`, `search < 1s`, `errors < 0.5%`) remain **targets**, not measured results, until executed against a staging stack.
 4. **Trivy Container Scan & OWASP ZAP DAST**: Configured in `.github/workflows/ci-cd.yml`; not executed locally.

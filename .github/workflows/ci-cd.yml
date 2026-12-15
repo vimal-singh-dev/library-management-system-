@@ -57,6 +57,8 @@ jobs:
     needs: [backend-verify, frontend-verify]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Gitleaks Secret Scan
         uses: gitleaks/gitleaks-action@v2
         env:
@@ -72,6 +74,11 @@ jobs:
           format: sarif
           output: trivy-backend.sarif
           severity: CRITICAL,HIGH
+      - name: Upload Trivy SARIF Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-backend-sarif
+          path: trivy-backend.sarif
       - name: Generate CycloneDX SBOM via Syft
         uses: anchore/sbom-action@v0
         with:
@@ -97,16 +104,27 @@ jobs:
         run: |
           cp .env.example .env
           docker compose up -d --build
-          for i in $(seq 1 40); do
-            if curl -fsS http://localhost:8080/actuator/health >/dev/null; then break; fi
+          READY=false
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost/actuator/health >/dev/null && curl -fsS http://localhost/login >/dev/null; then
+              READY=true
+              break
+            fi
             sleep 5
           done
+          if [ "$READY" != "true" ]; then
+            docker compose ps
+            docker compose logs --tail=80 backend frontend nginx
+            exit 1
+          fi
       - name: Run Playwright E2E & Axe Accessibility
         working-directory: tests/e2e
+        env:
+          BASE_URL: http://localhost
         run: |
-          npm install
+          npm ci
           npx playwright install --with-deps chromium
-          npx playwright test --project=chromium
+          npx playwright test --project=chromium --workers=1
       - name: Tear Down Stack
         if: always()
         run: docker compose down -v

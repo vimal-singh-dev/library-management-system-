@@ -26,6 +26,7 @@ import java.util.Set;
 import java.util.concurrent.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -70,6 +71,8 @@ class LibraryOsIntegrationIT {
         mockMvc.perform(get("/api/v1/books")).andExpect(status().isOk());
         mockMvc.perform(get("/api/v1/users")).andExpect(status().isUnauthorized());
         mockMvc.perform(post("/api/v1/loans/issue").contentType("application/json").content("{}"))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post("/api/v1/loans/issue").with(csrf()).contentType("application/json").content("{}"))
                 .andExpect(status().isUnauthorized());
     }
 

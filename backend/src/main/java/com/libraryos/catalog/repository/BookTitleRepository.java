@@ -13,7 +13,7 @@ import java.util.UUID;
 public interface BookTitleRepository extends JpaRepository<BookTitle, UUID> {
 
     @Query(value = """
-            SELECT DISTINCT bt.*
+            SELECT bt.*
             FROM book_titles bt
             LEFT JOIN book_editions be ON be.title_id = bt.id
             LEFT JOIN book_copies bc ON bc.edition_id = be.id
@@ -38,7 +38,16 @@ public interface BookTitleRepository extends JpaRepository<BookTitle, UUID> {
               AND (CAST(:yearFrom AS int) IS NULL OR be.publication_year >= :yearFrom)
               AND (CAST(:yearTo AS int) IS NULL OR be.publication_year <= :yearTo)
               AND (:availableOnly = FALSE OR bc.status = 'AVAILABLE')
-            ORDER BY bt.created_at DESC
+            GROUP BY bt.id
+            ORDER BY
+              CASE WHEN CAST(:q AS text) IS NULL OR :q = '' THEN 0.0
+                   ELSE (
+                     CASE WHEN LOWER(bt.title) LIKE LOWER(CONCAT('%', :q, '%')) THEN 2.0 ELSE 0.0 END
+                     + ts_rank(bt.search_vector, plainto_tsquery('english', :q))
+                     + similarity(bt.title, :q)
+                   )
+              END DESC,
+              bt.created_at DESC
             """,
             countQuery = """
             SELECT COUNT(DISTINCT bt.id)
